@@ -208,65 +208,23 @@ footer{background:var(--ink);color:rgba(244,238,223,.7);padding:34px 0;position:
 .upload-btn{background:var(--ink);color:var(--paper);border:none;padding:9px 18px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border-radius:2px}
 .upload-btn:disabled{opacity:.6}
 
-/* Correspondence modal content */
-.corr-box{border:1px solid var(--line);background:var(--white);margin-top:20px}
-.corr-header{background:var(--ink);color:var(--paper);padding:14px 18px;display:flex;align-items:center;gap:12px}
-.corr-header img{width:28px;height:28px;border-radius:50%;flex:0 0 auto}
-.corr-header-title{font-family:var(--display);font-style:italic;font-size:16px}
-.corr-status{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,238,223,.6)}
-.corr-status.connected{color:var(--brass)}
-.corr-messages{height:340px;overflow-y:auto;padding:20px;background:var(--paper-deep)}
-.corr-empty{height:100%;min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-faint);font-family:var(--display);font-style:italic;font-size:14px;padding:24px}
-.corr-msg{display:flex;gap:10px;margin-bottom:16px;align-items:flex-start}
-.corr-msg.client{flex-direction:row-reverse}
-.corr-avatar{width:24px;height:24px;border-radius:50%;flex:0 0 auto;margin-top:2px}
-.corr-avatar.text-avatar{background:var(--brass);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:11px;font-weight:700}
-.corr-bubble{max-width:72%;padding:11px 15px;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
-.corr-msg.client .corr-bubble{background:var(--oxblood);color:var(--paper)}
-.corr-msg.admin .corr-bubble{background:var(--white);color:var(--ink);border:1px solid var(--line)}
-.corr-sender{font-family:var(--display);font-style:italic;font-size:10.5px;margin-bottom:3px;opacity:.75}
-.corr-time{font-size:9.5px;margin-top:5px;opacity:.6;text-align:right}
-.corr-compose{border-top:1px solid var(--line);padding:12px;background:var(--white);display:flex;gap:8px;align-items:flex-end}
-.corr-compose-main{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
-.corr-compose-row{display:flex;gap:8px;align-items:flex-end}
-.corr-toolbar{display:flex;gap:8px;align-items:center}
-.corr-tag-select{
-  font-size:11.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
-  padding:6px 8px;border-radius:2px;
-}
-.corr-attach-btn{
-  width:40px;height:40px;flex:0 0 auto;border:1px solid var(--line);background:var(--paper);
-  color:var(--ink-soft);border-radius:2px;display:flex;align-items:center;justify-content:center;
-}
-.corr-attach-btn:hover{border-color:var(--brass);color:var(--brass)}
-.corr-attach-btn svg{width:17px;height:17px}
-.corr-attach-preview{
-  display:none;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft);
-  background:var(--paper-deep);padding:6px 10px;border-radius:2px;
-}
-.corr-attach-preview.visible{display:flex}
-.corr-attach-preview button{background:none;border:none;color:var(--oxblood);font-weight:700;padding:0 4px}
-.corr-tag-badge{
-  display:inline-block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;
-  padding:2px 8px;border-radius:10px;margin-bottom:5px;
-}
-.corr-tag-badge.question{background:rgba(41,128,185,.12);color:var(--info)}
-.corr-tag-badge.feedback{background:rgba(60,94,69,.12);color:var(--success)}
-.corr-tag-badge.urgent{background:var(--oxblood);color:var(--paper)}
-.corr-file-card{
-  display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.25);border-radius:3px;
-}
-.corr-msg.admin .corr-file-card{background:var(--paper-deep);border-color:var(--line)}
-.corr-file-card svg{width:20px;height:20px;flex:0 0 auto}
-.corr-file-card-info{flex:1;min-width:0}
-.corr-file-card-name{font-weight:600;font-size:13px;overflow-wrap:anywhere}
-.corr-file-card-size{font-size:10.5px;opacity:.75}
-.corr-file-card-dl{background:none;border:1px solid currentColor;border-radius:2px;padding:5px 10px;font-size:10.5px;flex:0 0 auto;color:inherit}
-.corr-input{flex:1;min-height:40px;max-height:110px;resize:vertical;border:1px solid var(--line);padding:10px 12px;background:var(--white);outline:none;font-size:13.5px}
-.corr-input:focus{border-color:var(--brass)}
-.corr-send{background:var(--oxblood);color:var(--paper);border:none;padding:10px 18px;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border-radius:2px}
-.corr-send:disabled{opacity:.55}
+/* EDITORIAL DESK — responsive, full-height conversation experience */
+#corrModalOverlay{padding:clamp(0px,2vw,24px)}
+#corrModalBox{width:min(100%,980px);max-width:980px;height:min(88vh,850px);max-height:850px;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(156,123,46,.28);box-shadow:0 24px 80px rgba(20,15,10,.24)}
+#corrModalBox>.modal-close{z-index:5;top:16px;right:16px;background:rgba(255,253,248,.12);border-color:rgba(255,253,248,.25);color:var(--paper)}
+#corrModalBox>.modal-close:hover{background:var(--paper);color:var(--oxblood)}
+.corr-intro{padding:24px 30px 20px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.corr-intro .eyebrow{color:#d5b77c;margin:0 0 5px;font-size:10px}.corr-intro .eyebrow .stroke{background:#b18a45}.corr-intro .modal-title{color:var(--paper);font-size:30px;margin:0}.corr-intro-copy{font-size:12px;color:rgba(244,238,223,.68);margin:4px 0 0}
+.corr-intro-side{display:flex;align-items:center;gap:12px;padding-right:38px}.corr-brand-avatar{width:43px;height:43px;border-radius:50%;border:1px solid rgba(213,183,124,.6);padding:4px;object-fit:contain;background:rgba(255,255,255,.06)}.corr-team-name{font-family:var(--display);font-size:16px;font-style:italic}.corr-team-sub{font-size:10px;color:rgba(244,238,223,.6);letter-spacing:.08em;text-transform:uppercase}
+.corr-toolbar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 24px;background:#f8f4eb;border-bottom:1px solid var(--line);flex-wrap:wrap}.corr-project-context{font-size:11px;color:var(--ink-soft);min-width:0;overflow-wrap:anywhere}.corr-project-context strong{color:var(--ink);font-weight:600}.corr-live-state{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}.corr-live-dot{width:7px;height:7px;border-radius:50%;background:#b18a45;display:inline-block}.corr-live-state.connected .corr-live-dot{background:#4b8057;box-shadow:0 0 0 3px rgba(75,128,87,.12)}
+.corr-box{border:0;background:var(--white);margin:0;display:flex;flex-direction:column;flex:1;min-height:0}.corr-header{display:none}.corr-messages{height:auto;flex:1;min-height:180px;overflow-y:auto;overscroll-behavior:contain;padding:25px clamp(16px,4vw,42px);background:#fbf9f4;scrollbar-width:thin;scrollbar-color:rgba(156,123,46,.4) transparent}
+.corr-msg{display:flex;gap:10px;margin:0 0 18px;align-items:flex-end;max-width:82%}.corr-msg.client{margin-left:auto;flex-direction:row-reverse}.corr-avatar{width:29px;height:29px;border-radius:50%;flex:0 0 auto;margin:0 0 2px;object-fit:cover}.corr-avatar.text-avatar{background:var(--brass);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:13px;font-weight:700}.corr-bubble{max-width:100%;min-width:90px;padding:12px 15px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;border-radius:12px 12px 12px 3px;box-shadow:0 2px 7px rgba(40,30,15,.035)}.corr-msg.client .corr-bubble{background:var(--oxblood);color:var(--paper);border-radius:12px 12px 3px 12px}.corr-msg.admin .corr-bubble{background:#fff;border:1px solid rgba(27,24,20,.09);color:var(--ink)}.corr-sender{font-family:var(--display);font-style:italic;font-size:10.5px;margin-bottom:5px;opacity:.72}.corr-time{font-size:9px;margin-top:7px;opacity:.58;text-align:right}
+.corr-compose{border-top:1px solid var(--line);padding:13px clamp(14px,3vw,28px) 15px;background:#fff;display:flex;gap:10px;align-items:flex-end}.corr-compose-main{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}.corr-compose-row{display:flex;gap:9px;align-items:flex-end}.corr-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between}.corr-compose-hint{font-size:10px;color:var(--ink-faint)}.corr-tag-select{font-size:11px;border:1px solid var(--line);background:#fbf9f4;color:var(--ink-soft);padding:8px 10px;border-radius:4px;max-width:140px}.corr-attach-btn{width:42px;height:42px;flex:0 0 auto;border:1px solid var(--line);background:#fbf9f4;color:var(--ink-soft);border-radius:6px;display:flex;align-items:center;justify-content:center}.corr-attach-btn:hover{border-color:var(--brass);color:var(--brass)}.corr-attach-btn svg{width:18px;height:18px}.corr-attach-preview{display:none;align-items:center;gap:8px;font-size:11px;color:var(--ink-soft);background:var(--paper-deep);padding:7px 10px;border-radius:4px;overflow-wrap:anywhere}.corr-attach-preview.visible{display:flex}.corr-attach-preview button{background:none;border:none;color:var(--oxblood);font-weight:700;padding:0 4px}
+.corr-tag-badge{display:inline-block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:10px;margin-bottom:5px}.corr-tag-badge.question{background:rgba(41,128,185,.12);color:var(--info)}.corr-tag-badge.feedback{background:rgba(60,94,69,.12);color:var(--success)}.corr-tag-badge.urgent{background:var(--oxblood);color:var(--paper)}.corr-file-card{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:5px}.corr-msg.admin .corr-file-card{background:var(--paper-deep);border-color:var(--line)}.corr-file-card svg{width:20px;height:20px;flex:0 0 auto}.corr-file-card-info{flex:1;min-width:0}.corr-file-card-name{font-weight:600;font-size:12px;overflow-wrap:anywhere}.corr-file-card-size{font-size:10px;opacity:.75}.corr-file-card-dl{background:none;border:1px solid currentColor;border-radius:3px;padding:5px 9px;font-size:10px;flex:0 0 auto;color:inherit}
+.corr-input{flex:1;min-height:43px;max-height:130px;resize:vertical;border:1px solid var(--line);border-radius:5px;padding:11px 13px;background:#fbf9f4;outline:none;font-size:13px;line-height:1.5;min-width:0}.corr-input:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(156,123,46,.09)}.corr-send{background:var(--oxblood);color:var(--paper);border:1px solid var(--oxblood);padding:11px 20px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;min-height:43px;white-space:nowrap}.corr-send:hover{background:var(--oxblood-deep)}.corr-send:disabled{opacity:.55;cursor:wait}
+.corr-notify-settings{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 24px;background:#f8f4eb;border-top:1px solid var(--line);font-size:10px;color:var(--ink-soft)}.corr-notify-copy{display:flex;align-items:center;gap:8px;min-width:0}.corr-notify-copy strong{font-size:10px;color:var(--ink);font-weight:600}.corr-notify-copy small{display:block;color:var(--ink-faint);font-size:9px;line-height:1.4}.corr-notify-toggle{display:flex;align-items:center;gap:8px;white-space:nowrap}.corr-switch{appearance:none;width:34px;height:19px;border-radius:20px;background:#c8c0b2;position:relative;cursor:pointer;transition:background .2s;margin:0;flex:0 0 auto}.corr-switch:before{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.corr-switch:checked{background:var(--success)}.corr-switch:checked:before{transform:translateX(15px)}.corr-empty{height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-faint);font-family:var(--display);font-style:italic;font-size:16px;padding:24px}
+@media(max-width:700px){#corrModalOverlay{padding:0;align-items:stretch}#corrModalBox{width:100%;height:100dvh;max-height:100dvh;min-height:100dvh;border:0;border-radius:0}#corrModalBox>.modal-close{top:12px;right:12px;width:32px;height:32px}.corr-intro{padding:17px 58px 15px 17px;min-height:92px}.corr-intro .modal-title{font-size:25px}.corr-intro .eyebrow{font-size:8px;margin-bottom:2px}.corr-intro-copy{font-size:10px}.corr-intro-side{display:none}.corr-toolbar-top{padding:9px 15px}.corr-project-context{font-size:10px}.corr-live-state{font-size:9px}.corr-messages{padding:18px 13px;min-height:0}.corr-msg{max-width:94%;gap:7px;margin-bottom:14px}.corr-avatar{width:24px;height:24px}.corr-bubble{font-size:12px;padding:10px 12px}.corr-compose{padding:10px 11px calc(10px + env(safe-area-inset-bottom));gap:7px}.corr-attach-btn{width:38px;height:40px}.corr-compose-row{gap:7px;flex-wrap:wrap}.corr-tag-select{max-width:none;width:100%;order:0}.corr-input{order:1;flex-basis:100%;width:100%;min-height:42px;max-height:100px}.corr-send{order:2;margin-left:auto;min-height:39px;padding:9px 17px}.corr-compose-hint{display:none}.corr-notify-settings{padding:9px 13px calc(9px + env(safe-area-inset-bottom));align-items:flex-start}.corr-notify-copy{align-items:flex-start}.corr-notify-copy small{max-width:235px}.corr-notify-toggle{font-size:9px;gap:6px}}
+@media(min-width:701px) and (max-height:650px){#corrModalBox{height:96vh}}
 
 /* Updates modal content */
 .upd-row{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
@@ -305,6 +263,205 @@ footer{background:var(--ink);color:rgba(244,238,223,.7);padding:34px 0;position:
   header.site-header{backdrop-filter:none;background:rgba(244,238,223,.98)}
   .modal-overlay.open{backdrop-filter:none;background:rgba(10,10,10,.72)}
 }
+
+/* PROJECT BRIEF — client-specific engagement summary */
+.project-brief-panel{margin-top:16px;padding:22px 24px;background:linear-gradient(115deg,#fffefa 0%,#f8f3e9 100%);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(40,30,15,.035)}
+.brief-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.brief-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.brief-title{font-family:var(--display);font-size:25px;line-height:1.15;margin:4px 0 5px;font-weight:500}
+.brief-intro{font-size:12px;color:var(--ink-soft);margin:0;max-width:680px}
+.brief-state{font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(177,138,69,.35);background:#f8f1e3;color:#8d6d31;padding:6px 10px;border-radius:20px;white-space:nowrap}
+.brief-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.brief-summary-item{padding:12px 13px;background:rgba(255,255,255,.68);border:1px solid rgba(45,36,25,.08);border-radius:5px;min-width:0}
+.brief-summary-item small{display:block;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.brief-summary-item strong{font-size:11px;line-height:1.5;font-weight:600;display:block;overflow-wrap:anywhere}
+.brief-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.brief-note{font-size:10px;color:var(--ink-faint);margin:0}
+.brief-action-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.brief-btn{border:1px solid var(--oxblood);background:var(--oxblood);color:#fffefa;padding:9px 14px;border-radius:3px;font-size:9px;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+.brief-btn.secondary{background:transparent;color:var(--oxblood)}
+.brief-section{margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}
+.brief-section h3{font-family:var(--display);font-size:19px;font-weight:500;margin:0 0 10px}
+.brief-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.brief-list li{position:relative;padding-left:17px;font-size:12px;line-height:1.55;color:var(--ink-soft)}
+.brief-list li:before{content:'—';position:absolute;left:0;color:var(--oxblood)}
+.brief-empty{padding:14px 16px;border:1px dashed rgba(177,138,69,.45);background:#fffdf8;border-radius:5px;color:var(--ink-soft);font-size:12px;line-height:1.6}
+.brief-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px;margin-top:20px}
+.brief-modal-block h3{font-family:var(--display);font-size:18px;font-weight:500;margin:0 0 9px}
+.brief-modal-block p{font-size:13px;color:var(--ink-soft);line-height:1.65;margin:0;white-space:pre-line}
+.brief-modal-block .brief-list li{font-size:12.5px}
+.brief-callout{margin-top:22px;padding:15px 17px;background:var(--paper-deep);border-left:3px solid var(--oxblood)}
+.brief-callout strong{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:5px}
+.brief-callout p{margin:0;font-size:12px;line-height:1.6;color:var(--ink-soft);white-space:pre-line}
+.brief-agreement-link{display:inline-block;margin-top:16px;color:var(--oxblood);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;border-bottom:1px solid rgba(116,29,43,.3);padding-bottom:3px}
+@media(max-width:700px){.brief-summary-grid{grid-template-columns:1fr 1fr}.brief-top{flex-direction:column}.brief-actions{align-items:flex-start;flex-direction:column}.brief-modal-grid{grid-template-columns:1fr}.project-brief-panel{padding:18px}.brief-title{font-size:23px}}
+
+/* ============================================================
+   GREYWRIGHT CLIENT DASHBOARD — editorial reference layout
+   ============================================================ */
+:root{--paper:#f8f5ee;--paper-deep:#eee7d8;--white:#fffefa;--ink:#1b1814;--ink-soft:#62594e;--ink-faint:#928777;--oxblood:#741d2b;--oxblood-deep:#53131d;--brass:#b18a45;--line:rgba(45,36,25,.12)}
+body{background:#f8f5ee;font-size:14px}
+.site-header{height:66px}
+.nav-row{max-width:none;padding:0 42px;height:66px}
+.brandmark{font-size:22px;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:22px}
+.portal-secure-label{font-size:9px;letter-spacing:.16em;color:var(--ink-faint)}
+.signout-btn{padding:10px 20px;font-size:11px}
+.portal-sidebar{position:fixed;z-index:50;top:66px;bottom:0;left:0;width:255px;background:#fbf9f3;border-right:1px solid var(--line);padding:35px 24px 24px;display:flex;flex-direction:column;overflow-y:auto}
+.sidebar-brand{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 34px;color:var(--brass);font-family:var(--display);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sidebar-brand img{width:82px;height:82px;object-fit:contain;margin-bottom:12px;opacity:.9}
+.sidebar-brand small{display:block;margin-top:5px;font-size:9px;letter-spacing:.14em}
+.sidebar-nav{display:grid;gap:5px}
+.side-link{width:100%;display:flex;align-items:center;gap:15px;padding:12px 15px;border:0;border-left:3px solid transparent;background:transparent;text-align:left;color:var(--ink-soft);font-family:var(--body);font-size:14px;cursor:pointer}
+.side-link span{width:18px;text-align:center;font-size:18px;color:#82796d}
+.side-link:hover,.side-link.active{background:#f0e8d9;color:var(--oxblood)}
+.side-link.active{border-left-color:var(--oxblood);font-weight:600}
+.sidebar-help{margin-top:auto;border:1px solid rgba(177,138,69,.55);padding:20px 17px;text-align:center;background:#fffdf8}
+.help-crown{font-size:24px;color:var(--brass);margin-bottom:7px}
+.sidebar-help strong{font-family:var(--display);font-size:18px;font-weight:600}
+.sidebar-help p{font-size:11.5px;line-height:1.6;color:var(--ink-soft);margin:9px 0 13px}
+.sidebar-help a{display:block;border-top:1px solid var(--line);padding-top:12px;color:var(--oxblood);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.wrap{max-width:none;width:auto;margin:0 42px 0 255px;padding:34px 34px 55px;min-height:calc(100vh - 150px)}
+#app-body{max-width:1200px;margin:0 auto}
+.dashboard-welcome-row{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-bottom:22px}
+.portal-hero h1{font-size:40px;line-height:1.05}
+.portal-hero p{font-size:14px;margin:10px 0 0}
+.eyebrow{font-size:10px;letter-spacing:.18em;margin-bottom:12px}
+.quote-card{display:flex;align-items:flex-start;gap:14px;max-width:310px;min-width:260px;padding:17px 20px;border:1px solid var(--line);border-radius:6px;background:rgba(255,254,250,.6)}
+.quote-mark{font-family:Georgia,serif;font-size:42px;line-height:.8;color:var(--brass)}
+.quote-card em{font-family:var(--display);font-size:17px;line-height:1.35;color:var(--ink)}
+.quote-card small{display:block;margin-top:10px;font-size:11px;color:var(--ink-soft)}
+.framed.dashboard-project-card{margin-top:0;padding:26px 30px 22px;border:1px solid var(--line);border-radius:8px;box-shadow:0 5px 18px rgba(40,30,15,.045);overflow:hidden}
+.framed::before,.framed::after{display:none}
+.dashboard-project-card .proj-title{font-size:27px;margin:3px 0 4px}
+.dashboard-project-card .proj-meta{font-size:12px}
+.status-wrap{min-width:115px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;border-radius:5px;padding:6px 12px;font-size:11px;text-transform:none;letter-spacing:0}
+.stat-row{margin:20px 0 0;padding-top:17px;gap:22px}
+.stat-row>div:not(:last-child){border-right:1px solid var(--line)}
+.stat-label{font-size:9px;letter-spacing:.12em}
+.stat-value{font-size:20px}
+.progress-area{margin-top:14px}
+.progress-row{margin-bottom:7px}
+.progress-track{height:4px;border-radius:4px}
+.progress-fill{border-radius:4px}
+.next-action{margin-top:16px;padding:12px 15px;background:#f7f2e8;border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:3px}
+.next-action p{font-size:12.5px}
+.next-action .btn,.upload-btn,.pay-btn{border-radius:3px}
+.project-watermark{position:absolute;right:40px;top:55px;font-family:var(--display);font-size:190px;line-height:1;color:rgba(177,138,69,.045);pointer-events:none}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.dash-panel{min-width:0;padding:19px 20px 15px;background:var(--white);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 16px rgba(40,30,15,.035)}
+.dash-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.dash-panel-head h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0}
+.text-link{border:0;background:none;color:var(--oxblood);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.dash-ms-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(45,36,25,.08)}
+.dash-ms-check{width:29px;height:29px;flex:0 0 29px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;color:var(--brass);font-size:11px}
+.dash-ms-check.is-paid{background:var(--oxblood);border-color:var(--oxblood);color:white}
+.dash-ms-info{display:grid;gap:1px;min-width:0}
+.dash-ms-info strong,.dash-file-info strong{font-size:12px;font-weight:600}
+.dash-ms-info small,.dash-file-info small{font-size:10px;color:var(--ink-faint)}
+.dash-ms-state{margin-left:auto;font-size:10px}
+.dash-ms-state.paid{color:#45684b}.dash-ms-state.upcoming{color:var(--ink-faint)}
+.panel-bottom-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:none;padding:12px 0 0;color:var(--oxblood);font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.panel-bottom-link span{font-size:15px}
+.dash-file-row{display:flex;align-items:center;gap:12px;padding:12px 0 15px}
+.file-icon{width:42px;height:42px;display:grid;place-items:center;background:#f8f4eb;border-radius:6px;color:var(--brass);font-size:23px}
+.dash-file-info{display:grid;gap:3px;min-width:0;flex:1}
+.dash-file-info strong{overflow-wrap:anywhere}
+.download-btn{font-size:18px;min-width:34px;padding:5px 9px}
+.dash-upload-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px dashed rgba(177,138,69,.4);border-radius:5px;background:#fffdf8}
+.upload-symbol{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(177,138,69,.45);border-radius:50%;color:var(--brass);font-size:20px}
+.dash-upload-row div{display:grid;gap:2px;flex:1}
+.dash-upload-row strong{font-size:11px;font-weight:600}
+.dash-upload-row small{font-size:9px;color:var(--ink-faint)}
+.upload-btn{font-size:9px;padding:9px 12px;white-space:nowrap}
+.dash-update-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(45,36,25,.08)}
+.update-dot{width:8px;height:8px;flex:0 0 8px;margin:5px 0 0 2px;border-radius:50%;background:var(--oxblood);box-shadow:0 0 0 4px rgba(116,29,43,.1)}
+.dash-update-row div{display:grid;gap:4px}
+.dash-update-row strong{font-size:11px;font-weight:500;line-height:1.5}
+.dash-update-row small{font-size:9px;color:var(--ink-faint)}
+.message-preview{display:flex;align-items:flex-start;gap:12px;padding:16px 0 12px;min-height:83px}
+.team-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--oxblood);color:white;font-family:var(--display);font-size:12px}
+.message-preview strong{font-size:11px}
+.message-preview p{font-size:11px;line-height:1.5;color:var(--ink-soft);margin:3px 0}
+.empty-note{font-size:12px;color:var(--ink-faint);font-style:italic;padding:10px 0}
+.service-reference-link{display:block;margin:15px auto 0;border:0;background:none;color:var(--oxblood);font-size:11px}
+.service-reference-link span{padding-left:8px}
+.closing{margin-top:35px;padding:25px 20px 5px}
+.closing-mark{width:34px;height:34px}
+.closing h2{font-size:23px}
+.closing p{font-size:12px}
+footer{margin-left:255px;padding:18px 0;background:transparent;color:var(--ink-faint);border-top:1px solid var(--line)}
+.footer-inner{max-width:1200px;padding:0 34px;font-size:10px}
+.footer-inner span:last-child{color:var(--ink-faint)}
+#loading,#no-projects{max-width:700px;margin:auto}
+@media(max-width:900px){
+ .portal-sidebar{width:205px;padding:28px 15px 18px}
+ .wrap{margin-left:205px;margin-right:0;padding:28px 22px 45px}
+ footer{margin-left:205px}
+ .dashboard-welcome-row{align-items:flex-start;flex-direction:column}
+ .quote-card{max-width:none;width:100%}
+ .nav-row{padding:0 24px}
+}
+@media(max-width:650px){
+ .site-header{height:60px}.nav-row{height:60px;padding:0 16px}.brandmark{font-size:18px}
+ .portal-secure-label{display:none}.header-actions{gap:8px}.signout-btn{padding:8px 11px}
+ .portal-sidebar{position:static;width:auto;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ .sidebar-brand,.sidebar-help{display:none}
+ .sidebar-nav{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+ .sidebar-nav::-webkit-scrollbar{display:none}
+ .side-link{width:auto;flex:0 0 auto;padding:9px 11px;border-left:0;border-bottom:2px solid transparent;gap:7px;font-size:11px;white-space:nowrap}
+ .side-link span{font-size:14px}
+ .side-link.active{border-bottom-color:var(--oxblood)}
+ .wrap{margin:0;padding:25px 15px 35px;min-height:auto}
+ .portal-hero h1{font-size:34px}
+ .dashboard-welcome-row{gap:16px}
+ .framed.dashboard-project-card{padding:22px 18px}
+ .dashboard-project-card .proj-top{gap:12px}
+ .dashboard-project-card .proj-title{font-size:24px}
+ .stat-row{gap:8px}
+ .stat-row>div:not(:last-child){padding-right:8px}
+ .stat-value{font-size:16px}
+ .dashboard-grid{grid-template-columns:1fr;gap:12px}
+ .dash-panel{padding:17px 16px 13px}
+ .dash-upload-row{flex-wrap:wrap}
+ .dash-upload-row .upload-btn{margin-left:auto}
+ .project-watermark{right:15px;top:65px;font-size:120px}
+ .closing{margin-top:25px;padding:25px 5px 0}
+ footer{margin-left:0;padding:16px 0}
+ .footer-inner{padding:0 16px;justify-content:center;text-align:center}
+}
+
+
+/* OFF-PORTAL ALERTS + FINAL RESPONSIVE OVERRIDES */
+.corr-notify-settings{gap:18px;align-items:center;padding:13px 24px;background:#f7f2e8}
+.corr-notify-copy{align-items:flex-start;gap:11px;max-width:760px}
+.corr-notify-icon{width:29px;height:29px;display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(156,123,46,.38);border-radius:50%;color:var(--brass);font-size:14px;background:rgba(255,255,255,.55)}
+.corr-notify-copy strong{display:block;font-size:11px;letter-spacing:.025em}
+.corr-notify-copy small{font-size:10px;line-height:1.5;max-width:640px}
+.corr-notify-toggle{font-size:10px;color:var(--ink);gap:9px}
+.corr-messages{scroll-behavior:smooth}
+.corr-compose{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+.corr-input{resize:none}
+@media(max-width:700px){
+  .corr-notify-settings{padding:11px 13px max(11px,env(safe-area-inset-bottom));gap:10px;align-items:center}
+  .corr-notify-copy{gap:8px;flex:1}
+  .corr-notify-copy small{font-size:9px;max-width:none}
+  .corr-notify-icon{width:25px;height:25px;font-size:12px}
+  .corr-notify-toggle{font-size:9px;gap:6px}
+  .corr-compose{align-items:stretch}
+  .corr-compose-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .corr-input{grid-column:1/-1;width:100%;min-height:64px;max-height:120px}
+  .corr-send{grid-column:2;justify-self:end;width:auto;margin:0}
+  .corr-tag-select{max-width:100%;width:100%}
+  .corr-messages{padding-bottom:20px}
+}
+@media(max-width:380px){
+  .corr-notify-settings{align-items:flex-start;flex-direction:column}
+  .corr-notify-toggle{align-self:flex-end}
+  .corr-toolbar{align-items:stretch}
+}
+
 </style>
 </head>
 
@@ -313,11 +470,26 @@ footer{background:var(--ink);color:rgba(244,238,223,.7);padding:34px 0;position:
 <header class="site-header">
   <div class="nav-row">
     <a href="../index.html#top" class="brandmark">Greywright <em>Client Portal</em></a>
-    <button class="signout-btn" id="signOutBtn">Sign Out</button>
+    <div class="header-actions"><span class="portal-secure-label">PRIVATE CLIENT SPACE</span><button class="signout-btn" id="signOutBtn">Sign Out</button></div>
   </div>
 </header>
 
-<div class="wrap">
+<aside class="portal-sidebar" aria-label="Client navigation">
+  <div class="sidebar-brand"><img src="https://www.greywrightpublishing.com/images/wax-seal.png" alt="Greywright crest"><span>Publishing excellence<small>Since 2014</small></span></div>
+  <nav class="sidebar-nav">
+    <a class="side-link active" href="#dashboard"><span>⌂</span>Dashboard</a>
+    <button class="side-link" id="sideProjects"><span>▣</span>Projects</button>
+    <button class="side-link" id="sidePayments"><span>♧</span>Payments</button>
+    <button class="side-link" id="sideMessages"><span>✉</span>Messages</button>
+    <button class="side-link" id="sideFiles"><span>▱</span>Files</button>
+    <button class="side-link" id="sideUpdates"><span>◷</span>Updates</button>
+    <button class="side-link" id="sideProfile"><span>◎</span>Profile</button>
+    <a class="side-link" href="mailto:greywrightpublishing@gmail.com"><span>?</span>Support</a>
+  </nav>
+  <div class="sidebar-help"><div class="help-crown">♛</div><strong>Need something?</strong><p>We’re here to help you bring your story to life.</p><a href="mailto:greywrightpublishing@gmail.com">Contact support →</a></div>
+</aside>
+
+<div class="wrap" id="dashboard">
 
   <div id="loading">Preparing your private publishing room…</div>
   <div id="no-projects">
@@ -328,7 +500,7 @@ footer{background:var(--ink);color:rgba(244,238,223,.7);padding:34px 0;position:
   <div id="app-body" style="display:none;">
     <section class="portal-hero">
       <div class="eyebrow"><span class="stroke"></span>Greywright Publishing House</div>
-      <h1 id="greetingText">Welcome back</h1>
+      <h1 id="greetingText">Welcome back, <em>${escapeHtml(currentUserFirstName)}</em></h1>
       <p>Here's where your project stands right now.</p>
     </section>
 
@@ -356,6 +528,16 @@ footer{background:var(--ink);color:rgba(244,238,223,.7);padding:34px 0;position:
 <div class="toast" id="toast"></div>
 
 <!-- MODALS -->
+<div class="modal-overlay" id="projectBriefModalOverlay">
+  <div class="modal-box wide" id="projectBriefModalBox">
+    <button class="modal-close" data-close-modal aria-label="Close project brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
+    <div class="eyebrow"><span class="stroke"></span>Your Engagement, Clearly Set Out</div>
+    <h2 class="modal-title" id="briefModalTitle">Your Project Brief</h2>
+    <p class="service-lede" id="briefModalSubtitle"></p>
+    <div id="briefModalContent"></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="serviceModalOverlay">
   <div class="modal-box" id="serviceModalBox">
     <button class="modal-close" data-close-modal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
@@ -394,43 +576,20 @@ footer{background:var(--ink);color:rgba(244,238,223,.7);padding:34px 0;position:
   </div>
 </div>
 
-<div class="modal-overlay" id="corrModalOverlay">
-  <div class="modal-box wide" id="corrModalBox">
-    <button class="modal-close" data-close-modal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
-    <div class="eyebrow"><span class="stroke"></span>Private Correspondence</div>
-    <h2 class="modal-title">Your Editorial Desk</h2>
-    <div class="corr-box">
-      <div class="corr-header">
-        <img src="https://www.greywrightpublishing.com/images/wax-seal.png" width="28" height="28" alt="">
-        <div><div class="corr-header-title">The Greywright Team</div><div class="corr-status" id="corrStatus">Connecting…</div></div>
-      </div>
-      <div class="corr-messages" id="corrMessages"><div class="corr-empty">Loading conversation…</div></div>
-      <div class="corr-compose">
-        <button type="button" class="corr-attach-btn" id="corrAttachBtn" title="Attach a file" aria-label="Attach a file">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.44 11.05l-9.19 9.19a5 5 0 01-7.07-7.07l9.19-9.19a3.5 3.5 0 015 5l-9.2 9.19a1.5 1.5 0 01-2.12-2.12l8.49-8.48"/></svg>
-        </button>
-        <input type="file" id="corrFileInput" style="display:none;">
-        <div class="corr-compose-main">
-          <div class="corr-attach-preview" id="corrAttachPreview">
-            <span id="corrAttachPreviewName"></span>
-            <button type="button" id="corrAttachRemove" aria-label="Remove attachment">&times;</button>
-          </div>
-          <div class="corr-compose-row">
-            <select class="corr-tag-select" id="corrTagSelect" title="Tag this message">
-              <option value="">No tag</option>
-              <option value="question">Question</option>
-              <option value="feedback">Feedback</option>
-              <option value="urgent">Urgent</option>
-            </select>
-            <textarea class="corr-input" id="corrInput" placeholder="Write to your editorial team…" rows="1"></textarea>
-            <button type="button" class="corr-send" id="corrSendBtn">Send</button>
-          </div>
-        </div>
-      </div>
+<div class="modal-overlay" id="corrModalOverlay" aria-label="Editorial Desk">
+  <div class="modal-box wide" id="corrModalBox" role="dialog" aria-modal="true" aria-labelledby="corrModalTitle">
+    <button class="modal-close" data-close-modal aria-label="Close messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
+    <div class="corr-intro"><div><div class="eyebrow"><span class="stroke"></span>Private Correspondence</div><h2 class="modal-title" id="corrModalTitle">Your Editorial Desk</h2><p class="corr-intro-copy">A private space for project questions, updates and decisions. Your project conversation stays here in the portal.</p></div><div class="corr-intro-side"><img class="corr-brand-avatar" src="https://www.greywrightpublishing.com/images/wax-seal.png" alt="Greywright crest"><div><div class="corr-team-name">The Greywright Team</div><div class="corr-team-sub">Client correspondence</div></div></div></div>
+    <div class="corr-toolbar-top"><div class="corr-project-context">Conversation for <strong id="corrProjectName">your project</strong></div><div class="corr-live-state" id="corrStatus"><span class="corr-live-dot"></span><span id="corrStatusText">Connecting securely…</span></div></div>
+    <div class="corr-box"><div class="corr-messages" id="corrMessages" aria-live="polite" aria-label="Conversation"><div class="corr-empty">Loading conversation…</div></div>
+      <div class="corr-compose"><button type="button" class="corr-attach-btn" id="corrAttachBtn" title="Attach a file" aria-label="Attach a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.44 11.05l-9.19 9.19a5 5 0 01-7.07-7.07l9.19-9.19a3.5 3.5 0 015 5l-9.2 9.19a1.5 1.5 0 01-2.12-2.12l8.49-8.48"/></svg></button><input type="file" id="corrFileInput" style="display:none;"><div class="corr-compose-main"><div class="corr-attach-preview" id="corrAttachPreview"><span id="corrAttachPreviewName"></span><button type="button" id="corrAttachRemove" aria-label="Remove attachment">&times;</button></div><div class="corr-toolbar"><select class="corr-tag-select" id="corrTagSelect" title="Tag this message"><option value="">No tag</option><option value="question">Question</option><option value="feedback">Feedback</option><option value="urgent">Urgent</option></select><span class="corr-compose-hint">Enter to send · Shift + Enter for a new line</span></div><div class="corr-compose-row"><textarea class="corr-input" id="corrInput" placeholder="Write a message to your editorial team…" rows="2" aria-label="Write a message"></textarea><button type="button" class="corr-send" id="corrSendBtn">Send message</button></div></div></div>
+    </div>
+    <div class="corr-notify-settings">
+      <div class="corr-notify-copy"><span class="corr-notify-icon" aria-hidden="true">✉</span><div><strong>Off-portal email alerts</strong><small>When you're away, we'll send a brief notification and message preview. Use the secure link to continue the conversation in your portal. Email replies are not monitored.</small></div></div>
+      <label class="corr-notify-toggle" for="corrEmailNotify"><span id="corrNotifyState">On</span><input class="corr-switch" type="checkbox" id="corrEmailNotify" checked aria-label="Email me when Greywright sends a portal message"></label>
     </div>
   </div>
 </div>
-
 <div class="modal-overlay" id="updatesModalOverlay">
   <div class="modal-box" id="updatesModalBox">
     <button class="modal-close" data-close-modal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>
@@ -452,6 +611,41 @@ let currentUserFirstName='Client';
 let allProjects=[];
 let activeProjectId=null;
 let corrChannel=null;
+let activeProjectBrief=null;
+let projectBriefLoadError=false;
+let presenceHeartbeat=null;
+let notificationPreferenceLoading=false;
+async function setPortalPresence(isActive){
+  if(!currentUserId)return;
+  const {error}=await supabaseClient.from('client_portal_presence').upsert({user_id:currentUserId,is_active:!!isActive,last_seen_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)console.warn('[presence] update failed:',error.message);
+}
+function startPortalPresence(){
+  setPortalPresence(!document.hidden);
+  if(presenceHeartbeat)clearInterval(presenceHeartbeat);
+  presenceHeartbeat=setInterval(()=>setPortalPresence(!document.hidden),60000);
+  document.addEventListener('visibilitychange',()=>setPortalPresence(!document.hidden));
+  window.addEventListener('pagehide',()=>setPortalPresence(false));
+}
+async function loadEmailNotificationPreference(){
+  const toggle=document.getElementById('corrEmailNotify'),state=document.getElementById('corrNotifyState');
+  if(!toggle)return;
+  notificationPreferenceLoading=true;toggle.disabled=true;
+  const {data,error}=await supabaseClient.from('client_notification_preferences').select('email_on_admin_reply').eq('user_id',currentUserId).maybeSingle();
+  if(error){console.warn('[notifications] preference load failed:',error.message);toggle.checked=true;state.textContent='On by default';}
+  else{toggle.checked=data?.email_on_admin_reply!==false;state.textContent=toggle.checked?'On':'Off';}
+  toggle.disabled=false;notificationPreferenceLoading=false;
+}
+async function saveEmailNotificationPreference(){
+  const toggle=document.getElementById('corrEmailNotify'),state=document.getElementById('corrNotifyState');
+  if(!toggle||notificationPreferenceLoading)return;
+  toggle.disabled=true;const enabled=toggle.checked;
+  const {error}=await supabaseClient.from('client_notification_preferences').upsert({user_id:currentUserId,email_on_admin_reply:enabled,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  toggle.disabled=false;
+  if(error){toggle.checked=!enabled;state.textContent=toggle.checked?'On':'Off';showToast('Could not update email notification settings.',true);console.error('[notifications] save failed:',error);return;}
+  state.textContent=enabled?'On':'Off';showToast(enabled?'Email notifications enabled.':'Email notifications paused.');
+}
+
 
 /* ============================================================ SERVICE CONTENT (identical to the site's service modals) */
 const SERVICE_INFO={
@@ -469,6 +663,62 @@ function lookupServiceInfo(serviceType){
   if(!serviceType)return null;
   const key=SERVICE_NAME_MAP[serviceType.trim().toLowerCase()];
   return key?SERVICE_INFO[key]:null;
+}
+
+/* ============================================================ PROJECT BRIEF DATA */
+async function loadProjectBrief(projectId){
+  activeProjectBrief=null;
+  projectBriefLoadError=false;
+  const {data,error}=await supabaseClient.from('project_briefs')
+    .select('project_id,project_scope,deliverables,project_expectations,client_responsibilities,exclusions,revision_policy,estimated_timeline,agreement_url,updated_at')
+    .eq('project_id',projectId).maybeSingle();
+  if(error){
+    // The dashboard remains usable if the optional project_briefs table has not yet been installed.
+    console.warn('[project brief] Could not load project brief:',error.message);
+    projectBriefLoadError=true;
+    return null;
+  }
+  activeProjectBrief=data||null;
+  return activeProjectBrief;
+}
+function briefArray(value){
+  if(Array.isArray(value))return value.map(x=>String(x??'').trim()).filter(Boolean);
+  if(typeof value==='string'&&value.trim())return value.split(/\r?\n/).map(x=>x.replace(/^\s*[-•]\s*/,'').trim()).filter(Boolean);
+  return [];
+}
+function briefList(items,emptyText='Not specified in the project brief yet.'){
+  const list=briefArray(items);
+  return list.length?`<ul class="brief-list">${list.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`:`<p class="empty-note">${escapeHtml(emptyText)}</p>`;
+}
+function briefText(value,fallback='To be confirmed by the Greywright team.') {
+  return String(value??'').trim()||fallback;
+}
+function safeBriefUrl(value){
+  try{const url=new URL(String(value||''),window.location.origin);return ['https:','http:'].includes(url.protocol)?url.href:'';}catch(e){return '';}
+}
+function openProjectBrief(project,serviceInfo){
+  const brief=activeProjectBrief||{};
+  const title=project.title||'Your editorial project';
+  document.getElementById('briefModalTitle').textContent='Your Project Brief';
+  document.getElementById('briefModalSubtitle').textContent=`${title} · ${project.service_type||serviceInfo?.title||'Editorial service'}`;
+  const sections=[
+    ['Agreed project scope',brief.project_scope,'The specific scope of work has not yet been added. Please contact Greywright for confirmation.'],
+    ['What you will receive',brief.deliverables,null],
+    ['Project expectations',brief.project_expectations,null],
+    ['What we need from you',brief.client_responsibilities,null],
+    ['Outside the agreed scope',brief.exclusions,null]
+  ];
+  const blocks=sections.map(([heading,value,empty])=>{
+    const content=Array.isArray(value)?briefList(value):typeof value==='string'&&value.trim()?`<p>${escapeHtml(value)}</p>`:briefList([],empty||'This information has not yet been added to your project brief.');
+    return `<section class="brief-modal-block"><h3>${heading}</h3>${content}</section>`;
+  }).join('');
+  const revision=briefText(brief.revision_policy,'Please refer to your signed proposal or written agreement for the revision arrangements.');
+  const timeline=briefText(brief.estimated_timeline,'Your delivery schedule will be confirmed by the Greywright team.');
+  const agreementUrl=safeBriefUrl(brief.agreement_url);
+  const agreement=agreementUrl?`<a class="brief-agreement-link" href="${escapeHtml(agreementUrl)}" target="_blank" rel="noopener noreferrer">View your project agreement →</a>`:'';
+  document.getElementById('briefModalContent').innerHTML=`<div class="brief-modal-grid">${blocks}</div><div class="brief-callout"><strong>Revision arrangements</strong><p>${escapeHtml(revision)}</p></div><div class="brief-callout"><strong>Estimated timeline</strong><p>${escapeHtml(timeline)}</p></div>${agreement}`;
+  document.getElementById('projectBriefModalBox').scrollTop=0;
+  openModal('projectBriefModalOverlay');
 }
 
 /* ============================================================ HELPERS */
@@ -557,8 +807,13 @@ document.getElementById('signOutBtn').addEventListener('click',async()=>{
 /* ============================================================ LOAD DASHBOARD */
 async function loadDashboard(){
   const {data:{session}}=await supabaseClient.auth.getSession();
-  if(!session){window.location.href='login.html';return;}
+  if(!session){
+    const returnTo=window.location.pathname+window.location.search+window.location.hash;
+    window.location.href='login.html?next='+encodeURIComponent(returnTo);
+    return;
+  }
   currentUserId=session.user.id;
+  startPortalPresence();
 
   const {data:clientRow,error:clientError}=await supabaseClient
     .from('clients').select('id,name').eq('profile_id',currentUserId).maybeSingle();
@@ -591,11 +846,30 @@ async function loadDashboard(){
   if(!projects||!projects.length){document.getElementById('no-projects').style.display='block';return;}
 
   allProjects=projects;
+  const requestedProjectId=new URLSearchParams(window.location.search).get('project');
   activeProjectId=activeProjectId&&projects.some(p=>p.id===activeProjectId)?activeProjectId:pickDefaultProject(projects);
+  if(requestedProjectId&&projects.some(p=>p.id===requestedProjectId))activeProjectId=requestedProjectId;
 
   document.getElementById('app-body').style.display='block';
   renderProjectSwitch();
   renderStatusCard();
+  bindSidebarNavigation();
+  const portalParams=new URLSearchParams(window.location.search);
+  if(portalParams.get('open')==='messages'){
+    const targetProject=getActiveProject();
+    if(targetProject)setTimeout(()=>openCorrespondenceModal(targetProject),180);
+  }
+}
+
+function bindSidebarNavigation(){
+  const project=getActiveProject();
+  const bind=(id,fn)=>document.getElementById(id)?.addEventListener('click',()=>{if(project)fn(project);});
+  bind('sideProjects',p=>{if(allProjects.length>1){document.getElementById('projectSwitch').scrollIntoView({behavior:'smooth',block:'center'});}else showToast('You have one active project.');});
+  bind('sidePayments',openMilestonesModal);
+  bind('sideMessages',openCorrespondenceModal);
+  bind('sideFiles',openFilesModal);
+  bind('sideUpdates',openUpdatesModal);
+  bind('sideProfile',()=>showToast('To update your account details, please contact Greywright support.'));
 }
 
 function pickDefaultProject(list){
@@ -620,6 +894,7 @@ function renderProjectSwitch(){
       activeProjectId=btn.dataset.projectId;
       renderProjectSwitch();
       renderStatusCard();
+      bindSidebarNavigation();
     });
   });
 }
@@ -629,6 +904,7 @@ async function renderStatusCard(){
   const project=getActiveProject();
   const card=document.getElementById('statusCard');
   if(!project){card.innerHTML='';return;}
+  await loadProjectBrief(project.id);
 
   const currency=project.quote_currency||'NGN';
   const totalPrice=Number(project.total_price||0);
@@ -636,93 +912,121 @@ async function renderStatusCard(){
   const balance=Math.max(0,totalPrice-amountPaid);
   const pct=totalPrice>0?Math.min(100,Math.round((amountPaid/totalPrice)*100)):0;
   const meta=statusMeta(project.status,balance);
-
   const milestones=(project.milestones||[]).slice().sort((a,b)=>Number(a.order_index||0)-Number(b.order_index||0));
   const firstUnpaidIndex=milestones.findIndex(m=>m.status!=='paid');
   const payableMilestone=firstUnpaidIndex!==-1?milestones[firstUnpaidIndex]:null;
   const files=(project.project_files||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   const updates=(project.project_updates||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   const serviceInfo=lookupServiceInfo(project.service_type);
+  const latestFile=files[0];
+  const latestUpdate=updates[0];
+  const recentMilestones=milestones.slice(0,3);
+  const milestoneRows=recentMilestones.length?recentMilestones.map((m,i)=>`
+    <div class="dash-ms-row">
+      <span class="dash-ms-check ${m.status==='paid'?'is-paid':''}">${m.status==='paid'?'✓':toRoman(i+1)}</span>
+      <div class="dash-ms-info"><strong>${escapeHtml(m.name)}</strong><small>${formatMoney(m.amount,currency)}</small></div>
+      <span class="dash-ms-state ${m.status==='paid'?'paid':'upcoming'}">${m.status==='paid'?'Paid':(m.id===payableMilestone?.id?'Due':'Upcoming')}</span>
+    </div>`).join(''):'<p class="empty-note">No milestones have been added yet.</p>';
+  const recentUpdateRows=updates.slice(0,2).map(u=>`
+    <div class="dash-update-row"><span class="update-dot"></span><div><strong>${escapeHtml(u.message)}</strong><small>${formatDate(u.created_at)}</small></div></div>
+  `).join('')||'<p class="empty-note">Project updates will appear here.</p>';
 
   card.innerHTML=`
-    <div class="framed">
-      <div class="proj-top">
-        <div>
-          <div class="eyebrow" style="margin-bottom:6px;"><span class="stroke"></span>${escapeHtml(project.service_type||'Editorial Project')}</div>
-          <div class="proj-title">${escapeHtml(project.title||'Untitled Project')}</div>
-          <div class="proj-meta">${project.word_count?Number(project.word_count).toLocaleString()+' words':'Your Greywright editorial project'}</div>
-        </div>
-        <span class="status-pill ${meta.cls}">${meta.label}</span>
+    <div class="dashboard-welcome-row">
+      <div class="portal-hero">
+        <div class="eyebrow"><span class="stroke"></span>Greywright Publishing House · Client Portal</div>
+        <h1 id="greetingText">Welcome back, <em>${escapeHtml(currentUserFirstName)}</em></h1>
+        <p>Here’s what’s happening with your project.</p>
       </div>
+      <aside class="quote-card"><span class="quote-mark">“</span><div><em>Great stories deserve extraordinary care.</em><small>— The Greywright Team</small></div></aside>
+    </div>
 
+    <section class="framed dashboard-project-card">
+      <div class="proj-top">
+        <div><div class="tile-eyebrow">Current project</div><div class="proj-title">${escapeHtml(project.title||'Untitled Project')}</div><div class="proj-meta">${escapeHtml(project.service_type||'Editorial Project')} · ${project.word_count?Number(project.word_count).toLocaleString()+' words':'Word count not specified'}</div></div>
+        <div class="status-wrap"><div class="tile-eyebrow">Status</div><span class="status-pill ${meta.cls}">${meta.label} <span aria-hidden="true">✓</span></span></div>
+      </div>
       <div class="stat-row">
         <div><div class="stat-label">Total</div><div class="stat-value">${formatMoney(totalPrice,currency)}</div></div>
         <div><div class="stat-label">Paid</div><div class="stat-value">${formatMoney(amountPaid,currency)}</div></div>
         <div><div class="stat-label">Balance</div><div class="stat-value">${formatMoney(balance,currency)}</div></div>
       </div>
+      <div class="progress-area"><div class="progress-row"><span>Payment progress</span><span class="progress-pct">${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>
+      <div class="next-action"><p>${payableMilestone?`<strong>${escapeHtml(payableMilestone.name)}</strong> is ready for payment.`:meta.msg}</p>${payableMilestone?`<button class="btn" id="nextActionPayBtn" data-ms-id="${escapeHtml(payableMilestone.id)}">Pay ${formatMoney(payableMilestone.amount,currency)}</button>`:''}</div>
+      <div class="project-watermark" aria-hidden="true">G</div>
+    </section>
 
-      <div class="progress-area">
-        <div class="progress-row"><span>Progress</span><span class="progress-pct">${pct}%</span></div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <section class="project-brief-panel" aria-labelledby="projectBriefHeading">
+      <div class="brief-top">
+        <div>
+          <div class="brief-kicker">Your engagement at a glance</div>
+          <h2 class="brief-title" id="projectBriefHeading">Your Project Brief</h2>
+          <p class="brief-intro">A clear reference for the service commissioned, agreed work, deliverables and the part each of us plays in bringing this project to completion.</p>
+        </div>
+        <span class="brief-state">${activeProjectBrief?'Project brief available':'Brief awaiting details'}</span>
       </div>
-
-      <div class="next-action">
-        <p>${payableMilestone?`<strong>${escapeHtml(payableMilestone.name)}</strong> is ready for payment.`:meta.msg}</p>
-        ${payableMilestone?`<button class="btn" id="nextActionPayBtn" data-ms-id="${escapeHtml(payableMilestone.id)}">Pay ${formatMoney(payableMilestone.amount,currency)}</button>`:''}
+      ${activeProjectBrief?`
+        <div class="brief-summary-grid">
+          <div class="brief-summary-item"><small>Service commissioned</small><strong>${escapeHtml(project.service_type||serviceInfo?.title||'Editorial service')}</strong></div>
+          <div class="brief-summary-item"><small>Agreed scope</small><strong>${escapeHtml((activeProjectBrief.project_scope||'Scope details available in full brief').slice(0,115))}${(activeProjectBrief.project_scope||'').length>115?'…':''}</strong></div>
+          <div class="brief-summary-item"><small>Estimated timeline</small><strong>${escapeHtml(briefText(activeProjectBrief.estimated_timeline,'To be confirmed'))}</strong></div>
+        </div>
+      `:`
+        <div class="brief-empty">${projectBriefLoadError?'Your project brief could not be retrieved just now. You can still review the general service overview below.':'Your personalised project brief has not been added yet. The service overview is available below; your exact scope, deliverables, timeline and agreement should be confirmed in writing by the Greywright team.'}</div>
+      `}
+      <div class="brief-actions">
+        <p class="brief-note">${activeProjectBrief?.updated_at?`Last updated ${formatDate(activeProjectBrief.updated_at)}`:'Your project-specific terms should always follow your accepted proposal or written agreement.'}</p>
+        <div class="brief-action-buttons">
+          <button class="brief-btn" id="openProjectBriefBtn">View full project brief</button>
+          ${serviceInfo?'<button class="brief-btn secondary" id="openServiceOverviewBtn">Explore your service</button>':''}
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="tiles">
-      <div class="tile" id="tileMilestones">
-        <div class="tile-eyebrow">Milestones</div>
-        <h3>Payments</h3>
-        <div class="tile-preview">${milestones.length} stage${milestones.length===1?'':'s'} total${payableMilestone?` — ${escapeHtml(payableMilestone.name)} due next`:' — fully paid'}</div>
-        <span class="tile-open">View Ledger →</span>
-      </div>
+    <div class="dashboard-grid">
+      <section class="dash-panel" id="tileMilestones">
+        <div class="dash-panel-head"><h2>Milestones</h2><button class="text-link" id="viewMilestonesBtn">View all →</button></div>
+        <div class="dash-ms-list">${milestoneRows}</div>
+        <button class="panel-bottom-link" id="allMilestonesBtn">View all milestones <span>→</span></button>
+      </section>
 
-      <div class="tile" id="tileFiles">
-        <div class="tile-eyebrow">Documents</div>
-        <h3>Manuscript Library</h3>
-        <div class="tile-preview">${files.length?`${files.length} file${files.length===1?'':'s'} — latest: ${escapeHtml(files[0].file_name)}`:'No files yet — upload your manuscript here'}</div>
-        <span class="tile-open">Open Library →</span>
-      </div>
+      <section class="dash-panel" id="tileFiles">
+        <div class="dash-panel-head"><h2>Project Files</h2><button class="text-link" id="viewFilesBtn">View all →</button></div>
+        ${latestFile?`<div class="dash-file-row"><span class="file-icon">▤</span><div class="dash-file-info"><strong>${escapeHtml(latestFile.file_name)}</strong><small>${latestFile.file_type==='deliverable'?'Deliverable':'Project document'} · ${formatDate(latestFile.created_at)}</small></div><button class="download-btn" id="latestFileDownload">↓</button></div>`:'<p class="empty-note">Your project files will appear here.</p>'}
+        <div class="dash-upload-row"><span class="upload-symbol">＋</span><div><strong>Upload a manuscript</strong><small>DOCX, PDF or RTF files</small></div><button class="upload-btn" id="uploadFromDashboard">Upload file</button></div>
+      </section>
 
-      <div class="tile" id="tileCorrespondence">
-        <div class="tile-eyebrow">Editorial Desk</div>
-        <h3>Correspondence</h3>
-        <div class="tile-preview" id="corrPreview">Loading…</div>
-        <span class="tile-open">Open Conversation →</span>
-      </div>
+      <section class="dash-panel" id="tileUpdates">
+        <div class="dash-panel-head"><h2>Recent Updates</h2><button class="text-link" id="viewUpdatesBtn">View all →</button></div>
+        <div class="dash-updates-list">${recentUpdateRows}</div>
+      </section>
 
-      ${updates.length?`
-      <div class="tile" id="tileUpdates">
-        <div class="tile-eyebrow">Journal</div>
-        <h3>Recent Updates</h3>
-        <div class="tile-preview">${escapeHtml(updates[0].message.slice(0,90))}${updates[0].message.length>90?'…':''}</div>
-        <span class="tile-open">View All →</span>
-      </div>`:''}
-
-      ${serviceInfo?`
-      <div class="tile" id="tileService">
-        <div class="tile-eyebrow">Reference</div>
-        <h3>About This Service</h3>
-        <div class="tile-preview">What ${escapeHtml(serviceInfo.title)} includes, and what to expect.</div>
-        <span class="tile-open">Learn More →</span>
-      </div>`:''}
+      <section class="dash-panel" id="tileCorrespondence">
+        <div class="dash-panel-head"><h2>Messages</h2><button class="text-link" id="viewMessagesBtn">View all →</button></div>
+        <div class="message-preview"><span class="team-avatar">GT</span><div><strong>The Greywright Team</strong><p id="corrPreview">Loading your conversation…</p></div></div>
+        <button class="panel-bottom-link" id="openMessagesBtn">Open messages <span>→</span></button>
+      </section>
     </div>
   `;
 
   const payBtn=document.getElementById('nextActionPayBtn');
   if(payBtn)payBtn.addEventListener('click',()=>payMilestone(payBtn.dataset.msId,payBtn));
-
-  document.getElementById('tileMilestones').addEventListener('click',()=>openMilestonesModal(project));
-  document.getElementById('tileFiles').addEventListener('click',()=>openFilesModal(project));
-  document.getElementById('tileCorrespondence').addEventListener('click',()=>openCorrespondenceModal(project));
-  const updEl=document.getElementById('tileUpdates');
-  if(updEl)updEl.addEventListener('click',()=>openUpdatesModal(project));
-  const svcEl=document.getElementById('tileService');
-  if(svcEl)svcEl.addEventListener('click',()=>openServiceModal(project,serviceInfo));
-
+  const openMilestones=()=>openMilestonesModal(project);
+  const openFiles=()=>openFilesModal(project);
+  const openMessages=()=>openCorrespondenceModal(project);
+  const openUpdates=()=>openUpdatesModal(project);
+  ['viewMilestonesBtn','allMilestonesBtn'].forEach(id=>document.getElementById(id)?.addEventListener('click',openMilestones));
+  ['viewFilesBtn'].forEach(id=>document.getElementById(id)?.addEventListener('click',openFiles));
+  ['viewMessagesBtn','openMessagesBtn'].forEach(id=>document.getElementById(id)?.addEventListener('click',openMessages));
+  document.getElementById('viewUpdatesBtn')?.addEventListener('click',openUpdates);
+  document.getElementById('tileMilestones').addEventListener('click',e=>{if(!e.target.closest('button'))openMilestones();});
+  document.getElementById('tileFiles').addEventListener('click',e=>{if(!e.target.closest('button'))openFiles();});
+  document.getElementById('tileCorrespondence').addEventListener('click',e=>{if(!e.target.closest('button'))openMessages();});
+  document.getElementById('tileUpdates').addEventListener('click',e=>{if(!e.target.closest('button'))openUpdates();});
+  document.getElementById('uploadFromDashboard')?.addEventListener('click',()=>openFilesModal(project));
+  if(latestFile)document.getElementById('latestFileDownload')?.addEventListener('click',()=>downloadFile(latestFile.storage_path));
+  document.getElementById('openProjectBriefBtn')?.addEventListener('click',()=>openProjectBrief(project,serviceInfo));
+  document.getElementById('openServiceOverviewBtn')?.addEventListener('click',()=>openServiceModal(project,serviceInfo));
   loadCorrespondencePreview(project.id);
 }
 
@@ -856,25 +1160,16 @@ let pendingAttachment=null; // { name, path, size } once uploaded, before the me
 
 function openCorrespondenceModal(project){
   document.getElementById('corrMessages').innerHTML='<div class="corr-empty">Loading conversation…</div>';
-  pendingAttachment=null;
-  document.getElementById('corrAttachPreview').classList.remove('visible');
-  document.getElementById('corrTagSelect').value='';
-  document.getElementById('corrInput').value='';
-
+  document.getElementById('corrProjectName').textContent=project.title||'Your project';
+  pendingAttachment=null;document.getElementById('corrAttachPreview').classList.remove('visible');
+  document.getElementById('corrTagSelect').value='';document.getElementById('corrInput').value='';
   document.getElementById('corrSendBtn').onclick=()=>sendMessage(project.id);
-  document.getElementById('corrInput').onkeydown=e=>{
-    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage(project.id);}
-  };
+  document.getElementById('corrInput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage(project.id);}};
   document.getElementById('corrAttachBtn').onclick=()=>document.getElementById('corrFileInput').click();
-  document.getElementById('corrFileInput').onchange=(e)=>handleAttachmentSelect(e,project.id);
-  document.getElementById('corrAttachRemove').onclick=()=>{
-    pendingAttachment=null;
-    document.getElementById('corrAttachPreview').classList.remove('visible');
-    document.getElementById('corrFileInput').value='';
-  };
-
-  openModal('corrModalOverlay');
-  setupCorrespondence(project.id);
+  document.getElementById('corrFileInput').onchange=e=>handleAttachmentSelect(e,project.id);
+  document.getElementById('corrAttachRemove').onclick=()=>{pendingAttachment=null;document.getElementById('corrAttachPreview').classList.remove('visible');document.getElementById('corrFileInput').value='';};
+  document.getElementById('corrEmailNotify').onchange=saveEmailNotificationPreference;
+  openModal('corrModalOverlay');loadEmailNotificationPreference();setupCorrespondence(project.id);
 }
 
 /*
@@ -1054,16 +1349,17 @@ async function setupCorrespondence(projectId){
   if(corrChannel){supabaseClient.removeChannel(corrChannel);corrChannel=null;}
 
   const statusEl=document.getElementById('corrStatus');
+  const statusText=document.getElementById('corrStatusText');
   corrChannel=supabaseClient
     .channel(`project-messages-${projectId}`)
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:`project_id=eq.${projectId}`},async()=>{await loadMessages(projectId);})
     .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:`project_id=eq.${projectId}`},async()=>{await loadMessages(projectId);})
     .subscribe(status=>{
       if(!statusEl)return;
-      if(status==='SUBSCRIBED'){statusEl.textContent='Live';statusEl.classList.add('connected');}
-      else if(status==='CHANNEL_ERROR'){statusEl.textContent='Connection error';statusEl.classList.remove('connected');}
-      else if(status==='TIMED_OUT'){statusEl.textContent='Connection timed out';statusEl.classList.remove('connected');}
-      else{statusEl.textContent='Connecting…';statusEl.classList.remove('connected');}
+      if(status==='SUBSCRIBED'){statusText.textContent='Live';statusEl.classList.add('connected');}
+      else if(status==='CHANNEL_ERROR'){statusText.textContent='Connection issue';statusEl.classList.remove('connected');}
+      else if(status==='TIMED_OUT'){statusText.textContent='Timed out';statusEl.classList.remove('connected');}
+      else{statusText.textContent='Connecting securely…';statusEl.classList.remove('connected');}
     });
 }
 
@@ -1204,8 +1500,10 @@ async function waitForConfirmation(){
 }
 
 /* ============================================================ CLEANUP + START */
-window.addEventListener('beforeunload',()=>{
+window.addEventListener('beforeunload',async()=>{
   if(corrChannel)supabaseClient.removeChannel(corrChannel);
+  if(presenceHeartbeat)clearInterval(presenceHeartbeat);
+  if(currentUserId){const {data:{session}}=await supabaseClient.auth.getSession();if(session)fetch(SUPABASE_URL+'/rest/v1/client_portal_presence?user_id=eq.'+encodeURIComponent(currentUserId),{method:'PATCH',keepalive:true,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({is_active:false,last_seen_at:new Date().toISOString()})}).catch(()=>{});}
 });
 
 loadDashboard();

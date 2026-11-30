@@ -781,6 +781,83 @@ td:first-child {
     width: 100%;
   }
 }
+
+/* ===== Added: client-portal alignment (briefs, tagged messages, chat files) ===== */
+.badge.chat { background: rgba(156,123,46,0.14); color: var(--brass); }
+.chat-tag-badge {
+  display: inline-block; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 1px 7px; border-radius: 10px; margin-left: 8px; vertical-align: middle;
+}
+.chat-tag-badge.question { background: rgba(41,128,185,0.12); color: #2471a3; }
+.chat-tag-badge.feedback { background: rgba(60,94,69,0.12); color: var(--success); }
+.chat-tag-badge.urgent { background: var(--oxblood); color: var(--paper); }
+.chat-file-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 12px;
+  background: var(--paper-deep); color: var(--ink); border: 1px solid var(--line); border-radius: 5px;
+  font-family: var(--body); font-size: 13px; cursor: pointer; text-align: left; max-width: 100%;
+  overflow-wrap: anywhere; white-space: normal;
+}
+.chat-file-btn:hover { border-color: var(--brass); }
+.chat-file-btn small { opacity: 0.7; font-size: 11px; }
+.brief-hint { font-size: 12px; color: var(--ink-faint); margin: 4px 0 0; line-height: 1.5; }
+.brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+@media (max-width: 900px) { .brief-grid { grid-template-columns: 1fr; } }
+#brief-form textarea { min-height: 96px; resize: vertical; }
+#brief-form textarea.tall { min-height: 130px; }
+.brief-actions-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+
+/* ===== Messaging refinements: tighter, WhatsApp-style conversation ===== */
+.chat-header{padding:10px 14px}
+.chat-header-left{display:flex;align-items:center;gap:11px;min-width:0}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:var(--brass) center/cover no-repeat;color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:16px;flex:0 0 auto;border:1px solid rgba(244,238,223,.35)}
+.chat-messages{height:min(64vh,580px);padding:12px 18px 8px;background-color:#f3ede0;background-image:radial-gradient(rgba(156,123,46,.10) 1px,transparent 1px);background-size:18px 18px}
+.chat-date{display:flex;justify-content:center;margin:14px 0 8px}
+.chat-date span{background:rgba(255,253,248,.95);border:1px solid var(--line);color:var(--ink-soft);font-size:11px;letter-spacing:.03em;padding:3px 11px;border-radius:8px;box-shadow:0 1px 1px rgba(40,30,15,.06)}
+.chat-message{margin:0 0 2px}
+.chat-message.first{margin-top:9px}
+.chat-bubble{position:relative;max-width:min(78%,560px);padding:6px 9px 5px;font-size:14px;line-height:1.38;border-radius:9px;box-shadow:0 1px 1px rgba(40,30,15,.13);white-space:normal;overflow-wrap:anywhere;border:0}
+.chat-message.mine .chat-bubble{background:var(--oxblood);color:var(--paper);border:0}
+.chat-message.theirs .chat-bubble{background:#fff;color:var(--ink);border:0}
+.chat-message.first.mine .chat-bubble{border-top-right-radius:2px}
+.chat-message.first.theirs .chat-bubble{border-top-left-radius:2px}
+.chat-message.first.mine .chat-bubble:before{content:"";position:absolute;top:0;right:-6px;border-left:7px solid var(--oxblood);border-bottom:8px solid transparent}
+.chat-message.first.theirs .chat-bubble:before{content:"";position:absolute;top:0;left:-6px;border-right:7px solid #fff;border-bottom:8px solid transparent}
+.chat-name{font-family:var(--display);font-style:italic;font-size:12px;color:var(--brass);margin:0 0 1px;line-height:1.2}
+.chat-text{white-space:pre-wrap}
+.chat-meta{float:right;margin:6px 0 -3px 12px;font-size:10.5px;line-height:1;opacity:.62;display:inline-flex;align-items:center;gap:3px;user-select:none}
+.chat-message.mine .chat-meta{opacity:.78}
+.chat-tick{width:15px;height:10px;flex:0 0 auto}
+.chat-tick.read{color:#e8cf95}
+.chat-bubble .chat-tag-badge{margin:0 0 3px;font-size:8.5px;padding:1px 6px}
+.chat-tag-line{display:block;margin:0 0 3px}
+.chat-file-card{display:flex;align-items:center;gap:9px;padding:7px 8px;margin:1px 0 3px;border-radius:7px;background:rgba(0,0,0,.05);min-width:190px}
+.chat-message.mine .chat-file-card{background:rgba(255,255,255,.13)}
+.chat-file-card>svg{width:22px;height:22px;flex:0 0 auto;opacity:.85}
+.chat-file-info{flex:1;min-width:0}
+.chat-file-name{font-weight:600;font-size:12.5px;line-height:1.25;overflow-wrap:anywhere}
+.chat-file-size{font-size:10.5px;opacity:.7;margin-top:1px}
+.chat-file-dl{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;opacity:.85;padding:0;cursor:pointer}
+.chat-file-dl:hover{opacity:1;background:rgba(127,127,127,.15)}
+.chat-file-dl svg{width:15px;height:15px}
+.chat-img{display:block;max-width:260px;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin:1px 0 3px;cursor:zoom-in;background:rgba(0,0,0,.06)}
+.chat-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(15,12,8,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.chat-lightbox img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.chat-compose{background:#f3ede0;padding:10px 12px 12px;gap:8px;align-items:flex-end}
+.chat-compose-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.chat-compose-row{display:flex;gap:8px;align-items:flex-end}
+.chat-input{border-radius:20px;padding:10px 16px;min-height:42px;max-height:120px;resize:none;line-height:1.4;overflow-y:auto}
+.chat-send{border-radius:20px;min-height:42px;padding:0 22px}
+.chat-attach-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.chat-attach-btn:hover{border-color:var(--brass);color:var(--brass)}
+.chat-attach-btn svg{width:19px;height:19px}
+.chat-attach-preview{display:none;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 12px;font-size:12.5px;align-self:flex-start;max-width:100%}
+.chat-attach-preview.show{display:inline-flex}
+.chat-attach-preview span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-attach-preview button{border:0;background:transparent;font-size:17px;line-height:1;cursor:pointer;color:var(--ink-soft);padding:0 4px}
+@media(max-width:700px){
+  .chat-messages{padding:10px 9px 6px}
+  .chat-bubble{max-width:86%}
+}
 </style>
 </head>
 
@@ -813,6 +890,10 @@ td:first-child {
     <div class="tab" data-panel="panel-projects">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
       Projects
+    </div>
+    <div class="tab" data-panel="panel-briefs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg>
+      Project Briefs
     </div>
     <div class="tab" data-panel="panel-payments">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -1343,6 +1424,72 @@ Upload Deliverable
 </div>
 
 <!-- =========================================================
+     PROJECT BRIEFS
+========================================================= -->
+<div class="panel" id="panel-briefs">
+<div class="card">
+<h3>Project Briefs</h3>
+<p class="brief-hint" style="margin-bottom:14px;">What you save here appears in the client portal under &ldquo;Your Project Brief&rdquo;. Write it the way the client should read it.</p>
+<div class="field">
+<label>Select Project</label>
+<select id="b-project">
+<option value="">Select project…</option>
+</select>
+</div>
+<div id="briefs-status" class="status-bar"></div>
+<p class="empty" id="brief-empty-note">Select a project to write or edit its brief.</p>
+<div id="brief-form" style="display:none;">
+<div class="field">
+<label>Agreed project scope</label>
+<textarea id="b-scope" class="tall" placeholder="Describe exactly what Greywright has agreed to do for this client."></textarea>
+</div>
+<div class="brief-grid">
+<div class="field">
+<label>What the client will receive</label>
+<textarea id="b-deliverables" placeholder="One item per line"></textarea>
+<p class="brief-hint">One item per line.</p>
+</div>
+<div class="field">
+<label>Project expectations</label>
+<textarea id="b-expectations" placeholder="One item per line"></textarea>
+<p class="brief-hint">How the project will run, in the agreed order.</p>
+</div>
+<div class="field">
+<label>What we need from the client</label>
+<textarea id="b-responsibilities" placeholder="One item per line"></textarea>
+<p class="brief-hint">Files, approvals, replies and dates.</p>
+</div>
+<div class="field">
+<label>Outside the agreed scope</label>
+<textarea id="b-exclusions" placeholder="One item per line"></textarea>
+<p class="brief-hint">Work that is not included.</p>
+</div>
+</div>
+<div class="brief-grid">
+<div class="field">
+<label>Revision policy</label>
+<textarea id="b-revision" placeholder="For example: one round of revisions after the first delivery."></textarea>
+</div>
+<div>
+<div class="field">
+<label>Estimated timeline</label>
+<input type="text" id="b-timeline" placeholder="For example: 3 to 4 weeks from receipt of manuscript" maxlength="200">
+</div>
+<div class="field">
+<label>Agreement link (optional)</label>
+<input type="url" id="b-agreement" placeholder="https://…">
+<p class="brief-hint">Must start with https://</p>
+</div>
+</div>
+</div>
+<div class="brief-actions-row">
+<button class="btn" id="saveBriefBtn" type="button">Save Brief</button>
+<span class="brief-hint" id="brief-saved-at"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- =========================================================
      MESSAGES
 ========================================================= -->
 
@@ -1376,9 +1523,7 @@ Select a project to view and send messages.
 
 <div class="chat-header">
 
-<div class="chat-header-title" id="admin-chat-title">
-Conversation
-</div>
+<div class="chat-header-left"><div class="chat-avatar" id="admin-chat-avatar" aria-hidden="true">C</div><div class="chat-header-title" id="admin-chat-title">Conversation</div></div>
 
 <div class="chat-status" id="admin-chat-status">
 Connecting…
@@ -1395,22 +1540,15 @@ Loading conversation…
 </div>
 
 <div class="chat-compose">
-
-<textarea
-class="chat-input"
-id="admin-chat-input"
-placeholder="Write a message to this client…"
-rows="2"
-></textarea>
-
-<button
-type="button"
-class="chat-send"
-id="admin-chat-send"
->
-Send
-</button>
-
+<div class="chat-compose-col">
+<div class="chat-attach-preview" id="admin-chat-attach-preview"><span id="admin-chat-attach-name"></span><button type="button" id="admin-chat-attach-remove" aria-label="Remove attachment">&times;</button></div>
+<div class="chat-compose-row">
+<button type="button" class="chat-attach-btn" id="admin-chat-attach" title="Attach a file" aria-label="Attach a file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-8.9 8.9a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg></button>
+<input type="file" id="admin-chat-file" style="display:none;">
+<textarea class="chat-input" id="admin-chat-input" placeholder="Write a message to this client…" rows="1"></textarea>
+<button type="button" class="chat-send" id="admin-chat-send">Send</button>
+</div>
+</div>
 </div>
 
 </div>
@@ -2091,7 +2229,7 @@ error
 await supabaseClient
 .from('projects')
 .select(
-'id, client_id, title, status, total_price, amount_paid, quote_currency, created_at, clients(name)'
+'id, client_id, title, status, total_price, amount_paid, quote_currency, created_at, clients(name, profile_id)'
 )
 .order(
 'created_at',
@@ -2126,6 +2264,7 @@ data || [];
 
 populateFileProjectDropdown();
 populateMessagesProjectDropdown();
+populateBriefProjectDropdown();
 
 if (
 !data ||
@@ -3508,12 +3647,7 @@ file.file_type || ''
 )
 .toLowerCase();
 
-const badgeClass =
-type === 'deliverable'
-?
-'deliverable'
-:
-'manuscript';
+const badgeClass = type === 'deliverable' ? 'deliverable' : type === 'chat' ? 'chat' : 'manuscript';
 
 return `
 
@@ -3535,11 +3669,7 @@ file.storage_path
 
 <td>
 
-<span class="badge ${badgeClass}">
-${escapeHtml(
-file.file_type
-)}
-</span>
+<span class="badge ${badgeClass}">${type === 'chat' ? 'sent via chat' : escapeHtml(file.file_type)}</span>
 
 </td>
 
@@ -3610,68 +3740,34 @@ downloadAdminFile(path);
    ADMIN FILE DOWNLOAD
 ============================================================ */
 
-async function downloadAdminFile(
-path
-) {
+async function downloadAdminFile(path, fileName) {
+  if (!path) {
+    alert('File path is missing.');
+    return;
+  }
 
-if (!path) {
+  try {
+    const { data, error } = await supabaseClient.storage
+      .from(STORAGE_BUCKET)
+      .createSignedUrl(path, 60 * 5, { download: fileName || true });
 
-alert(
-'File path is missing.'
-);
+    if (error || !data?.signedUrl) {
+      throw new Error(error?.message || 'Could not generate download link.');
+    }
 
-return;
-
-}
-
-try {
-
-const {
-data,
-error
-} =
-await supabaseClient
-.storage
-.from(
-STORAGE_BUCKET
-)
-.createSignedUrl(
-path,
-60 * 5
-);
-
-if (
-error ||
-!data?.signedUrl
-) {
-
-throw new Error(
-error?.message ||
-'Could not generate download link.'
-);
-
-}
-
-window.open(
-data.signedUrl,
-'_blank'
-);
-
-}
-catch(error) {
-
-console.error(
-'Download error:',
-error
-);
-
-alert(
-'Could not download file: ' +
-error.message
-);
-
-}
-
+    /* A temporary link click downloads in place. window.open after an await
+       is blocked by many browsers, which made downloads unreliable. */
+    const a = document.createElement('a');
+    a.href = data.signedUrl;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch (error) {
+    console.error('Download error:', error);
+    alert('Could not download file: ' + error.message);
+  }
 }
 
 
@@ -4004,8 +4100,9 @@ document.getElementById(
 ).innerHTML =
 `<div class="chat-empty">Loading conversation…</div>`;
 
+adminClearAttachment();
+updateAdminChatHeaderAvatar(projectId);
 await loadAdminMessages(projectId);
-
 subscribeAdminChat(projectId);
 
 }
@@ -4068,108 +4165,67 @@ data || []
 
 
 function renderAdminMessages(messages) {
+  const messagesEl = document.getElementById('admin-chat-messages');
+  if (!messagesEl) return;
 
-const messagesEl =
-document.getElementById(
-'admin-chat-messages'
-);
+  if (!messages.length) {
+    messagesEl.innerHTML = '<div class="chat-empty"><div><strong>No messages yet.</strong><br>Send a message to this client.</div></div>';
+    return;
+  }
 
-if (!messagesEl) {
-return;
-}
+  const firstRender = !messagesEl.querySelector('.chat-message');
+  const nearBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 120;
+  const lastIsMine = messages[messages.length - 1].sender_id === currentUser?.id;
 
-if (!messages.length) {
+  let lastDay = '';
+  let lastSender = null;
+  let html = '';
 
-messagesEl.innerHTML =
-`<div class="chat-empty">
+  messages.forEach(message => {
+    const d = new Date(message.created_at);
+    const day = d.toDateString();
+    if (day !== lastDay) {
+      html += `<div class="chat-date"><span>${escapeHtml(adminDayLabel(d))}</span></div>`;
+      lastDay = day;
+      lastSender = null;
+    }
 
-<div>
+    const isMine = message.sender_id === currentUser?.id;
+    const first = lastSender !== message.sender_id;
+    lastSender = message.sender_id;
 
-<strong>No messages yet.</strong>
+    const decoded = decodeClientMessage(message.message);
+    const tag = ['question', 'feedback', 'urgent'].includes(decoded.tag) ? decoded.tag : '';
+    const tagHtml = tag ? `<span class="chat-tag-line"><span class="chat-tag-badge ${tag}">${tag}</span></span>` : '';
+    const caption = decoded.text ? `<span class="chat-text">${escapeHtml(decoded.text)}</span>` : '';
 
-<br>
+    let bodyHtml;
+    if (decoded.__type === 'file' && decoded.path) {
+      if (isAdminImageName(decoded.name)) {
+        const cached = cachedAdminImageUrl(decoded.path);
+        bodyHtml = `<img class="chat-img" alt="${escapeHtml(decoded.name || 'Image')}" data-img-path="${escapeHtml(decoded.path)}" ${cached ? `src="${escapeHtml(cached)}"` : ''}>${caption}`;
+      } else {
+        bodyHtml = `<div class="chat-file-card">${ADMIN_FILE_ICON}<div class="chat-file-info"><div class="chat-file-name">${escapeHtml(decoded.name || 'Attachment')}</div><div class="chat-file-size">${escapeHtml(formatChatFileSize(decoded.size))}</div></div><button type="button" class="chat-file-dl" aria-label="Download ${escapeHtml(decoded.name || 'file')}" data-path="${escapeHtml(decoded.path)}" data-name="${escapeHtml(decoded.name || '')}">${ADMIN_DOWNLOAD_ICON}</button></div>${caption}`;
+      }
+    } else {
+      bodyHtml = `<span class="chat-text">${escapeHtml(decoded.text)}</span>`;
+    }
 
-Send a message to this client.
+    const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    const ticks = isMine ? (message.read_at ? ADMIN_TICK_READ : ADMIN_TICK_SENT) : '';
+    const meta = `<span class="chat-meta"><time datetime="${escapeHtml(message.created_at)}">${time}</time>${ticks}</span>`;
+    const name = (!isMine && first) ? `<div class="chat-name">${escapeHtml(adminChatClientName)}</div>` : '';
 
-</div>
+    html += `<div class="chat-message ${isMine ? 'mine' : 'theirs'}${first ? ' first' : ''}"><div class="chat-bubble">${name}${tagHtml}${bodyHtml}${meta}</div></div>`;
+  });
 
-</div>`;
+  messagesEl.innerHTML = html;
 
-return;
+  const stick = firstRender || nearBottom || lastIsMine;
+  hydrateAdminChatImages(messagesEl, stick);
+  if (stick) messagesEl.scrollTop = messagesEl.scrollHeight;
 
-}
-
-messagesEl.innerHTML =
-messages
-.map(message => {
-
-const isMine =
-message.sender_id ===
-currentUser?.id;
-
-const sender =
-isMine
-?
-'You'
-:
-'Client';
-
-const date =
-new Date(
-message.created_at
-);
-
-return `
-
-<div
-class="chat-message ${
-isMine
-?
-'mine'
-:
-'theirs'
-}">
-
-<div class="chat-bubble">
-
-<div class="chat-sender">
-${sender}
-</div>
-
-<div>
-${escapeHtml(
-message.message
-)}
-</div>
-
-<div class="chat-time">
-
-${date.toLocaleString(
-'en-GB',
-{
-day: 'numeric',
-month: 'short',
-hour: '2-digit',
-minute: '2-digit'
-}
-)}
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-})
-.join('');
-
-messagesEl.scrollTop =
-messagesEl.scrollHeight;
-
-markAdminMessagesRead(messages);
-
+  markAdminMessagesRead(messages);
 }
 
 
@@ -4215,110 +4271,62 @@ error
 
 
 async function sendAdminMessage() {
+  const projectId = currentMessagesProjectId;
+  if (!projectId) return;
 
-const projectId =
-currentMessagesProjectId;
+  if (adminAttachmentUploading) {
+    showStatus('messages-status', 'info', 'Please wait for the file to finish uploading.');
+    return;
+  }
 
-if (!projectId) {
-return;
-}
+  const input = document.getElementById('admin-chat-input');
+  const btn = document.getElementById('admin-chat-send');
+  const text = input.value.trim();
 
-const input =
-document.getElementById(
-'admin-chat-input'
-);
+  if (!text && !adminPendingAttachment) return;
 
-const btn =
-document.getElementById(
-'admin-chat-send'
-);
+  /* Same format the client portal uses, so both sides read it the same way. */
+  const message = adminPendingAttachment
+    ? JSON.stringify(Object.assign(
+        { __type: 'file' },
+        text ? { text } : {},
+        { name: adminPendingAttachment.name, path: adminPendingAttachment.path, size: adminPendingAttachment.size }
+      ))
+    : text;
 
-const message =
-input.value.trim();
+  btn.disabled = true;
+  const originalText = btn.textContent;
+  btn.textContent = 'Sending…';
 
-if (!message) {
-return;
-}
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (!session) {
+      redirectToLogin();
+      return;
+    }
 
-btn.disabled = true;
+    const { error } = await supabaseClient.from('messages').insert({
+      project_id: projectId,
+      sender_id: session.user.id,
+      message: message
+    });
 
-const originalText =
-btn.textContent;
+    if (error) {
+      console.error('[admin-chat] Send error:', error);
+      showStatus('messages-status', 'error', 'Could not send message: ' + error.message);
+      return;
+    }
 
-btn.textContent =
-'Sending…';
+    input.value = '';
+    input.style.height = '';
+    adminClearAttachment();
 
-try {
-
-const {
-data: {
-session
-}
-} =
-await supabaseClient.auth.getSession();
-
-if (!session) {
-
-redirectToLogin();
-
-return;
-
-}
-
-const {
-error
-} =
-await supabaseClient
-.from('messages')
-.insert({
-
-project_id:
-projectId,
-
-sender_id:
-session.user.id,
-
-message:
-message
-
-});
-
-if (error) {
-
-console.error(
-'[admin-chat] Send error:',
-error
-);
-
-showStatus(
-'messages-status',
-'error',
-'Could not send message: ' + error.message
-);
-
-return;
-
-}
-
-input.value = '';
-
-/*
- * Realtime should add the message
- * automatically. We also reload immediately
- * so the admin sees it without waiting.
- */
-await loadAdminMessages(projectId);
-
-}
-finally {
-
-btn.disabled = false;
-
-btn.textContent =
-originalText;
-
-}
-
+    /* Realtime should add the message; reload now so it appears immediately. */
+    await loadAdminMessages(projectId);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
 }
 
 
@@ -4538,6 +4546,328 @@ redirectToLogin();
 
 });
 
+
+/* ============================================================
+   ADMIN: CLIENT-PORTAL ALIGNMENT
+   Tagged / attachment messages, and project briefs.
+============================================================ */
+
+/*
+ * The client portal stores a message as plain text, or as JSON when it
+ * carries a tag (question / feedback / urgent) or a file. Same format here.
+ */
+function decodeClientMessage(raw) {
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' &&
+        (parsed.__type === 'file' || parsed.__type === 'text')) {
+      return parsed;
+    }
+  } catch (e) { /* plain-text message */ }
+  return { __type: 'text', text: raw };
+}
+
+function formatChatFileSize(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  if (n < 1024 * 1024) return Math.max(1, Math.round(n / 1024)) + ' KB';
+  return (n / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+const ADMIN_TICK_SENT = '<svg class="chat-tick" viewBox="0 0 16 11" role="img" aria-label="Sent"><path d="M1.5 5.9l3.1 3.1L10.2 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ADMIN_TICK_READ = '<svg class="chat-tick read" viewBox="0 0 16 11" role="img" aria-label="Read"><path d="M1 5.9l3.1 3.1L9.8 2.3M6.4 8.3l.7.7L13.6 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ADMIN_DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>';
+const ADMIN_FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>';
+const adminImageUrlCache = new Map();
+let adminChatClientName = 'Client';
+
+function isAdminImageName(name) {
+  return /\.(jpe?g|png|gif|webp)$/i.test(name || '');
+}
+
+function adminDayLabel(d) {
+  const now = new Date();
+  const start = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+  const diff = Math.round((start(now) - start(d)) / 86400000);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Yesterday';
+  if (diff > 1 && diff < 7) return d.toLocaleDateString('en-GB', { weekday: 'long' });
+  return d.toLocaleDateString('en-GB', d.getFullYear() === now.getFullYear()
+    ? { day: 'numeric', month: 'long' }
+    : { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function cachedAdminImageUrl(path) {
+  const hit = adminImageUrlCache.get(path);
+  return hit && hit.expires > Date.now() ? hit.url : null;
+}
+
+function openAdminLightbox(src, alt) {
+  const overlay = document.createElement('div');
+  overlay.className = 'chat-lightbox';
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt || '';
+  overlay.appendChild(img);
+  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey, true); };
+  const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', onKey, true);
+  document.body.appendChild(overlay);
+}
+
+async function hydrateAdminChatImages(root, stick) {
+  const imgs = Array.from(root.querySelectorAll('img[data-img-path]'));
+  for (const img of imgs) {
+    const path = img.dataset.imgPath;
+    let url = cachedAdminImageUrl(path);
+    if (!url) {
+      try {
+        const { data } = await supabaseClient.storage.from(STORAGE_BUCKET).createSignedUrl(path, 3600);
+        if (data?.signedUrl) {
+          url = data.signedUrl;
+          adminImageUrlCache.set(path, { url, expires: Date.now() + 50 * 60 * 1000 });
+        }
+      } catch (e) { /* leave the placeholder */ }
+    }
+    if (url && img.isConnected) {
+      if (stick) img.addEventListener('load', () => { root.scrollTop = root.scrollHeight; }, { once: true });
+      img.src = url;
+    }
+  }
+}
+
+document.getElementById('admin-chat-messages').addEventListener('click', e => {
+  const dl = e.target.closest('.chat-file-dl');
+  if (dl) { downloadAdminFile(dl.dataset.path, dl.dataset.name); return; }
+  const img = e.target.closest('.chat-img');
+  if (img && img.getAttribute('src')) openAdminLightbox(img.getAttribute('src'), img.alt);
+});
+
+/* The conversation header shows the client's name and, if they added one, their photo. */
+async function updateAdminChatHeaderAvatar(projectId) {
+  const el = document.getElementById('admin-chat-avatar');
+  const project = (typeof projectsCache !== 'undefined' ? projectsCache : []).find(p => p.id === projectId);
+  adminChatClientName = (project?.clients?.name || 'Client').trim() || 'Client';
+  if (!el) return;
+  el.style.backgroundImage = '';
+  el.textContent = (adminChatClientName[0] || 'C').toUpperCase();
+
+  const userId = project?.clients?.profile_id;
+  if (!userId) return;
+  try {
+    const { data } = await supabaseClient.from('client_avatars').select('avatar_path').eq('user_id', userId).maybeSingle();
+    if (!data?.avatar_path) return;
+    const { data: signed } = await supabaseClient.storage.from('avatars').createSignedUrl(data.avatar_path, 3600);
+    if (signed?.signedUrl && currentMessagesProjectId === projectId) {
+      el.style.backgroundImage = `url("${signed.signedUrl}")`;
+      el.textContent = '';
+    }
+  } catch (e) { /* initials stay */ }
+}
+
+/* ---------- Sending a file from the admin side ---------- */
+
+let adminPendingAttachment = null;
+let adminAttachmentUploading = false;
+
+function adminClearAttachment() {
+  adminPendingAttachment = null;
+  const prev = document.getElementById('admin-chat-attach-preview');
+  const name = document.getElementById('admin-chat-attach-name');
+  const input = document.getElementById('admin-chat-file');
+  if (prev) prev.classList.remove('show');
+  if (name) name.textContent = '';
+  if (input) input.value = '';
+}
+
+async function handleAdminAttachmentSelect(e) {
+  const file = e.target.files[0];
+  const projectId = currentMessagesProjectId;
+  if (!file || !projectId) { e.target.value = ''; return; }
+
+  const prev = document.getElementById('admin-chat-attach-preview');
+  const nameEl = document.getElementById('admin-chat-attach-name');
+  nameEl.textContent = 'Uploading ' + file.name + '…';
+  prev.classList.add('show');
+  adminAttachmentUploading = true;
+  clearStatus('messages-status');
+
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const storagePath = `${projectId}/chat/${Date.now()}_${safeName}`;
+
+    const { error: upErr } = await supabaseClient.storage
+      .from(STORAGE_BUCKET)
+      .upload(storagePath, file, { cacheControl: '3600', upsert: false });
+    if (upErr) throw upErr;
+
+    const { error: dbErr } = await supabaseClient.from('project_files').insert({
+      project_id: projectId,
+      file_name: file.name,
+      storage_path: storagePath,
+      file_type: 'chat',
+      uploaded_by: currentUser?.email || 'admin'
+    });
+    if (dbErr) {
+      await supabaseClient.storage.from(STORAGE_BUCKET).remove([storagePath]);
+      throw dbErr;
+    }
+
+    adminPendingAttachment = { name: file.name, path: storagePath, size: file.size };
+    nameEl.textContent = file.name;
+  } catch (err) {
+    console.error('[admin-chat] attach failed:', err);
+    showStatus('messages-status', 'error', 'Could not attach the file: ' + (err.message || err));
+    adminClearAttachment();
+  } finally {
+    adminAttachmentUploading = false;
+    e.target.value = '';
+  }
+}
+
+document.getElementById('admin-chat-attach').addEventListener('click', () => {
+  if (!currentMessagesProjectId) return;
+  document.getElementById('admin-chat-file').click();
+});
+document.getElementById('admin-chat-file').addEventListener('change', handleAdminAttachmentSelect);
+document.getElementById('admin-chat-attach-remove').addEventListener('click', adminClearAttachment);
+
+(function () {
+  const box = document.getElementById('admin-chat-input');
+  if (!box) return;
+  box.addEventListener('input', () => {
+    box.style.height = 'auto';
+    box.style.height = Math.min(box.scrollHeight, 120) + 'px';
+  });
+})();
+
+/* ---------- Project briefs ---------- */
+
+function populateBriefProjectDropdown() {
+  const sel = document.getElementById('b-project');
+  if (!sel) return;
+  const currentVal = sel.value;
+  sel.innerHTML = '<option value="">Select project…</option>' +
+    projectsCache.map(p =>
+      `<option value="${p.id}">${escapeHtml(p.title)} \u2014 ${escapeHtml(p.clients?.name || '')}</option>`
+    ).join('');
+  if (currentVal) sel.value = currentVal;
+}
+
+function briefLinesToArray(text) {
+  return String(text || '')
+    .split(/\r?\n/)
+    .map(line => line.replace(/^\s*(?:[-\u2013\u2014\u2022*]|\d+[.)])\s+/, '').trim())
+    .filter(Boolean);
+}
+
+function briefArrayToLines(arr) {
+  return Array.isArray(arr) ? arr.join('\n') : '';
+}
+
+function setBriefFormVisible(visible) {
+  document.getElementById('brief-form').style.display = visible ? 'block' : 'none';
+  document.getElementById('brief-empty-note').style.display = visible ? 'none' : 'block';
+}
+
+async function loadBrief() {
+  const projectId = document.getElementById('b-project').value;
+  clearStatus('briefs-status');
+  document.getElementById('brief-saved-at').textContent = '';
+
+  if (!projectId) {
+    setBriefFormVisible(false);
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('project_briefs')
+    .select('project_scope, deliverables, project_expectations, client_responsibilities, exclusions, revision_policy, estimated_timeline, agreement_url, updated_at')
+    .eq('project_id', projectId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('[briefs] load failed:', error);
+    setBriefFormVisible(false);
+    showStatus('briefs-status', 'error',
+      'Could not load this brief: ' + error.message +
+      ' (Has the project_briefs migration been run in Supabase?)');
+    return;
+  }
+
+  const b = data || {};
+  document.getElementById('b-scope').value = b.project_scope || '';
+  document.getElementById('b-deliverables').value = briefArrayToLines(b.deliverables);
+  document.getElementById('b-expectations').value = briefArrayToLines(b.project_expectations);
+  document.getElementById('b-responsibilities').value = briefArrayToLines(b.client_responsibilities);
+  document.getElementById('b-exclusions').value = briefArrayToLines(b.exclusions);
+  document.getElementById('b-revision').value = b.revision_policy || '';
+  document.getElementById('b-timeline').value = b.estimated_timeline || '';
+  document.getElementById('b-agreement').value = b.agreement_url || '';
+
+  document.getElementById('brief-saved-at').textContent = data
+    ? 'Last saved ' + new Date(b.updated_at).toLocaleString('en-GB', {
+        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      })
+    : 'No brief saved yet for this project.';
+  setBriefFormVisible(true);
+}
+
+async function saveBrief() {
+  const projectId = document.getElementById('b-project').value;
+  if (!projectId) return;
+
+  const agreement = document.getElementById('b-agreement').value.trim();
+  if (agreement) {
+    let ok = false;
+    try { ok = new URL(agreement).protocol === 'https:'; } catch (e) { ok = false; }
+    if (!ok) {
+      showStatus('briefs-status', 'error', 'The agreement link must be a full address starting with https://');
+      return;
+    }
+  }
+
+  const payload = {
+    project_id: projectId,
+    project_scope: document.getElementById('b-scope').value.trim() || null,
+    deliverables: briefLinesToArray(document.getElementById('b-deliverables').value),
+    project_expectations: briefLinesToArray(document.getElementById('b-expectations').value),
+    client_responsibilities: briefLinesToArray(document.getElementById('b-responsibilities').value),
+    exclusions: briefLinesToArray(document.getElementById('b-exclusions').value),
+    revision_policy: document.getElementById('b-revision').value.trim() || null,
+    estimated_timeline: document.getElementById('b-timeline').value.trim() || null,
+    agreement_url: agreement || null,
+    updated_at: new Date().toISOString()
+  };
+
+  const btn = document.getElementById('saveBriefBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  clearStatus('briefs-status');
+
+  const { error } = await supabaseClient
+    .from('project_briefs')
+    .upsert(payload, { onConflict: 'project_id' });
+
+  btn.disabled = false;
+  btn.textContent = 'Save Brief';
+
+  if (error) {
+    console.error('[briefs] save failed:', error);
+    const denied = error.code === '42501' || /row-level security/i.test(error.message || '');
+    showStatus('briefs-status', 'error', denied
+      ? 'Permission denied. Run greywright-admin-brief-policy.sql in the Supabase SQL Editor so admins can save briefs.'
+      : 'Could not save the brief: ' + error.message);
+    return;
+  }
+
+  showStatus('briefs-status', 'success', 'Brief saved. The client can see it in their portal now.');
+  document.getElementById('brief-saved-at').textContent = 'Last saved just now';
+}
+
+document.getElementById('b-project').addEventListener('change', loadBrief);
+document.getElementById('saveBriefBtn').addEventListener('click', saveBrief);
 </script>
 
 <script>

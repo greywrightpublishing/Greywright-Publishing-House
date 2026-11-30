@@ -3906,9 +3906,7 @@ storagePath,
 file_type:
 'deliverable',
 
-uploaded_by:
-currentUser?.email ||
-'admin'
+uploaded_by: 'admin'
 
 });
 
@@ -4707,7 +4705,7 @@ async function handleAdminAttachmentSelect(e) {
       file_name: file.name,
       storage_path: storagePath,
       file_type: 'chat',
-      uploaded_by: currentUser?.email || 'admin'
+      uploaded_by: 'admin'
     });
     if (dbErr) {
       await supabaseClient.storage.from(STORAGE_BUCKET).remove([storagePath]);

@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7XX7RLW664"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7XX7RLW664');
+</script>
 <title>Greywright Publishing House | Editorial &amp; Publishing Services for Authors</title>
 <meta name="description" content="Professional editing, proofreading, and publishing services for authors. Greywright Publishing House helps writers publish high-quality books." />
 <meta name="keywords" content="book editing services, manuscript editing, proofreading services, publishing house, hybrid publishing, developmental editing, copyediting, self-publishing help, Abuja Nigeria publisher" />
@@ -2348,9 +2356,8 @@
       const data = await res.json();
 
       if (data.success) {
-        showCfStatus('success', '✓ Message sent. We\'ll be in touch within 24–48 hours.');
         contactForm.reset();
-        cfSubmitBtn.textContent = 'Message Sent';
+        window.location.href = 'contact-received.html';
       } else {
         throw new Error(data.message || 'Submission failed.');
       }

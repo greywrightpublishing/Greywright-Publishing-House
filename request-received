@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7XX7RLW664"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7XX7RLW664');
+  gtag('event', 'generate_lead', { form_name: 'manuscript_request' });
+</script>
+<title>Request Received | Greywright Publishing House</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="32x32" href="images/img-01.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="images/img-02.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="images/img-03.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
+<style>
+  :root {
+    --paper:      #F4EEDF;
+    --paper-deep: #EAE0C5;
+    --ink:        #1B1814;
+    --ink-soft:   #564E42;
+    --ink-faint:  #8C8270;
+    --oxblood:    #6E1B26;
+    --oxblood-deep: #4F1219;
+    --brass:      #9C7B2E;
+    --line:       rgba(27,24,20,0.16);
+    --success:    #3C5E45;
+    --display:    'Cormorant Garamond', serif;
+    --body:       'Spectral', Georgia, serif;
+    --maxw:       1180px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none; opacity: 0.05; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; color: var(--ink); }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+  /* ── NAV ─────────────────────────────────────────────────────── */
+  header.site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(244,238,223,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 18px 32px; max-width: var(--maxw); margin: 0 auto; gap: 12px;
+  }
+  .brandmark {
+    font-family: var(--display); font-size: 24px; font-weight: 700;
+    letter-spacing: 0.01em; display: flex; align-items: baseline;
+    gap: 8px; white-space: nowrap; flex: 0 0 auto;
+  }
+  .brandmark em { font-style: italic; color: var(--oxblood); font-weight: 600; }
+  nav.main-links{ display:flex; gap: 24px; align-items:center; }
+  nav.main-links a{
+    font-size: 14.5px; letter-spacing: 0.03em; color: var(--ink-soft);
+    position: relative; padding-bottom: 4px; white-space: nowrap;
+  }
+  nav.main-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:0;
+    height: 1px; background: var(--oxblood);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  nav.main-links a:hover::after, nav.main-links a:focus-visible::after{ transform: scaleX(1); }
+  nav.main-links a.active{ color: var(--oxblood); }
+  nav.main-links a.active::after{ transform: scaleX(1); }
+
+  .btn{
+    font-family: var(--body); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 13px 26px; border: 1px solid var(--oxblood); border-radius: 2px;
+    display: inline-block; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease;
+    white-space: nowrap;
+  }
+  .btn-solid{ background: var(--oxblood); color: var(--paper); border-color: var(--oxblood); }
+  .btn-solid:hover{ background: var(--oxblood-deep); transform: translateY(-1px); }
+  .btn-outline{ background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-outline:hover{ background: var(--ink); color: var(--paper); transform: translateY(-1px); }
+  .btn:focus-visible{ outline: 2px solid var(--brass); outline-offset: 3px; }
+
+  .nav-cta{ display:flex; gap:14px; align-items:center; flex: 0 0 auto; }
+  .menu-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .menu-toggle span{ display:block; width:24px; height:1.5px; background: var(--ink); margin: 5px 0; }
+
+  @media (max-width: 1650px){
+    .nav-row{ padding-left: 22px; padding-right: 22px; gap: 12px; }
+    nav.main-links{
+      display:none; position:absolute; top: 100%; left:0; right:0;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      flex-direction:column; gap:0; padding: 10px 22px 18px;
+    }
+    nav.main-links.open{ display:flex; }
+    nav.main-links a{ padding: 12px 0; border-bottom: 1px solid var(--line); width:100%; white-space: normal; }
+    .menu-toggle{ display:block; flex: 0 0 auto; }
+    .nav-cta{ flex: 0 1 auto; min-width: 0; }
+    .nav-cta .btn-outline{ display:none; }
+    .nav-cta .btn-solid{
+      font-size: 12px; padding: 10px 14px; max-width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 400px){
+    .brandmark{ font-size: 16px; }
+    .nav-cta .btn-solid{ font-size: 11px; padding: 9px 12px; }
+  }
+
+  /* ── STATE PANELS ────────────────────────────────────────────── */
+  /* Only one of these three is visible at a time */
+  .state { display: none; }
+  .state.active { display: block; }
+
+  /* ── LOADING STATE ───────────────────────────────────────────── */
+  #state-loading {
+    padding: 96px 0;
+    text-align: center;
+  }
+  .spinner {
+    width: 40px; height: 40px; margin: 0 auto 28px;
+    border: 2px solid var(--line);
+    border-top-color: var(--brass);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #state-loading p {
+    font-family: var(--display); font-style: italic;
+    font-size: 19px; color: var(--ink-soft);
+  }
+
+  /* ── ERROR STATE ─────────────────────────────────────────────── */
+  #state-error {
+    padding: 80px 0;
+  }
+  .error-card {
+    max-width: 600px; margin: 0 auto;
+    border: 1px solid var(--line);
+    padding: 48px 40px;
+    background: var(--paper-deep);
+  }
+  .error-eyebrow {
+    font-family: var(--display); font-style: italic; font-size: 13px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--oxblood); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .error-eyebrow .stroke { flex: 0 0 28px; height: 1px; background: var(--brass); }
+  #state-error h2 { font-size: 30px; margin-bottom: 16px; }
+  #state-error p { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 10px; line-height: 1.65; }
+  #error-detail {
+    margin-top: 24px; padding: 16px 20px;
+    background: rgba(110,27,38,0.06); border-left: 2px solid var(--oxblood);
+    font-size: 14px; color: var(--oxblood); line-height: 1.6;
+  }
+  .error-actions { margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--body); font-size: 13.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 13px 28px; cursor: pointer;
+    border-radius: 2px; background: var(--oxblood); color: var(--paper);
+    border: 1px solid var(--oxblood); transition: background .2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--oxblood-deep); }
+  .btn-ghost {
+    font-family: var(--body); font-size: 13.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 13px 28px; cursor: pointer;
+    border-radius: 2px; background: transparent; color: var(--ink-soft);
+    border: 1px solid var(--line); transition: border-color .2s, color .2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+  /* ── SUCCESS STATE ───────────────────────────────────────────── */
+  #state-success {
+    padding: 64px 0 88px;
+  }
+
+  /* Confirmation banner */
+  .confirm-banner {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 28px 32px;
+    background: rgba(60,94,69,0.08);
+    border: 1px solid rgba(60,94,69,0.22);
+    margin-bottom: 56px;
+  }
+  .confirm-icon {
+    flex: 0 0 40px; width: 40px; height: 40px;
+    border-radius: 50%; background: var(--success);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .confirm-icon svg { width: 20px; height: 20px; color: var(--paper); }
+  .confirm-text h3 {
+    font-size: 19px; margin-bottom: 4px; color: var(--success);
+  }
+  .confirm-text p {
+    font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.55;
+  }
+  .confirm-ref {
+    font-family: 'Courier New', monospace; font-size: 12px;
+    color: var(--ink-faint); margin-top: 6px;
+  }
+
+  /* Calendly section */
+  .calendly-section h2 {
+    font-size: clamp(28px, 4vw, 42px); line-height: 1.12; margin-bottom: 10px;
+  }
+  .calendly-section h2 em { font-style: italic; color: var(--oxblood); }
+  .calendly-section .sub {
+    color: var(--ink-soft); font-size: 16px; margin-bottom: 32px; max-width: 560px;
+  }
+
+  .eyebrow {
+    font-family: var(--display); font-style: italic; font-weight: 600;
+    font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--oxblood); display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .eyebrow .stroke { flex: 0 0 32px; height: 1px; background: var(--brass); }
+
+  .calendly-inline-widget {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  /* What next aside */
+  .success-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 56px;
+    align-items: start;
+  }
+  .next-card {
+    background: var(--paper-deep); border: 1px solid var(--line); padding: 28px;
+    position: sticky; top: 84px;
+  }
+  .next-card h4 { font-size: 16px; margin-bottom: 20px; }
+  .next-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .next-row:last-child { margin-bottom: 0; }
+  .next-num {
+    font-family: var(--display); font-style: italic; font-weight: 600;
+    font-size: 19px; color: var(--brass); flex: 0 0 22px; margin-top: 1px;
+  }
+  .next-text h5 {
+    font-family: var(--body); font-weight: 600; font-size: 14px;
+    margin: 0 0 3px;
+  }
+  .next-text p { font-size: 13px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+
+  .help-note {
+    margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-faint); line-height: 1.55;
+  }
+  .help-note a { color: var(--oxblood); text-decoration: underline; }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  footer {
+    background: var(--ink); color: rgba(244,238,223,0.78);
+    padding: 40px 0; border-top: 1px solid rgba(244,238,223,0.12);
+  }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: rgba(244,238,223,0.5); flex-wrap: wrap; gap: 10px;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .success-layout { grid-template-columns: 1fr; }
+    .next-card { position: static; order: -1; }
+    .confirm-banner { flex-direction: column; gap: 14px; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    #state-success { padding: 44px 0 64px; }
+    .confirm-banner { padding: 20px; }
+    .error-card { padding: 32px 24px; }
+  }
+</style>
+
+<style>
+  .thanks { padding: 88px 0 110px; }
+  .thanks .inner { max-width: 760px; margin: 0 auto; }
+  .thanks h1 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 5.4vw, 58px); line-height: 1.08; margin: 16px 0 20px; color: var(--ink); }
+  .thanks h1 em { color: var(--oxblood); }
+  .thanks .lede { font-size: 18px; line-height: 1.75; color: var(--ink-soft); margin: 0 0 34px; max-width: 640px; }
+  .thanks .confirm-banner { margin-bottom: 38px; }
+  .thanks .confirm-banner h3 { font-family: var(--display); font-size: 22px; margin: 0 0 4px; }
+  .thanks .confirm-banner p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+  .thanks-steps { list-style: none; margin: 0 0 40px; padding: 0; border-top: 1px solid var(--line); }
+  .thanks-steps li { display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .thanks-steps .n { font-family: var(--display); font-style: italic; font-weight: 600; font-size: 26px; color: var(--brass); flex: 0 0 34px; }
+  .thanks-steps strong { display: block; font-family: var(--display); font-size: 20px; font-weight: 600; margin-bottom: 2px; }
+  .thanks-steps span.t { color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+  .thanks .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .thanks .actions a { text-decoration: none; display: inline-block; }
+  .thanks .small { margin-top: 30px; font-size: 14px; color: var(--ink-faint); }
+  .thanks .small a { color: var(--oxblood); text-decoration: underline; }
+  @media (max-width: 700px) { .thanks { padding: 56px 0 72px; } .thanks .confirm-banner { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="nav-row">
+    <a href="index.html#top" class="brandmark">Greywright <em>Publishing House</em></a>
+    <nav class="main-links" id="mainNav">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#quote-calculator">Get an Estimate</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#why">Why Greywright</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#works">Selected Works</a>
+      <a href="verify.html">Verify a Certificate</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="submit.html">Submit Manuscript</a>
+      <a href="retrieve-booking.html">Retrieve Booking</a>
+      <a href="client/login.html">Client Login</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="submit.html" class="btn btn-outline">Submit a Manuscript</a>
+      <a href="book.html" class="btn btn-solid" aria-current="page">Request a Consultation</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="thanks">
+    <div class="wrap">
+      <div class="inner">
+        <div class="confirm-banner">
+          <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="confirm-text"><h3>Request received</h3><p>Your submission has reached the Greywright team.</p></div>
+        </div>
+        <div class="eyebrow"><span class="stroke"></span> Thank you <span class="stroke"></span></div>
+        <h1>We have your <em>request.</em></h1>
+        <p class="lede">Your manuscript details are with our editorial team. We will read them carefully and reply by email within 24 to 48 hours with an honest view of where the work stands and the right next step.</p>
+        <ol class="thanks-steps" aria-label="What happens next"><li><span class="n">1</span><div><strong>We review your submission</strong><span class="t">An editor reads your details and the manuscript link you shared.</span></div></li><li><span class="n">2</span><div><strong>We reply within 24 to 48 hours</strong><span class="t">You will hear from us by email with our assessment and a clear recommendation.</span></div></li><li><span class="n">3</span><div><strong>You choose what comes next</strong><span class="t">If you would like to talk it through first, you can book a consultation at any time.</span></div></li></ol>
+        <div class="actions"><a href="book.html" class="btn-primary">Book a consultation</a><a href="index.html" class="btn-ghost">Back to home</a></div>
+        <p class="small">Need to add something to your request? Email <a href="mailto:greywrightpublishing@gmail.com">greywrightpublishing@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Greywright Publishing House Limited. All rights reserved.</span>
+      <span>Crafted in Abuja, Nigeria.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const t = document.getElementById('menuToggle');
+    const n = document.getElementById('mainNav');
+    if (!t || !n) return;
+    t.addEventListener('click', () => {
+      const open = n.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    n.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      n.classList.remove('open'); t.setAttribute('aria-expanded', 'false');
+    }));
+  })();
+</script>
+</body>
+</html>

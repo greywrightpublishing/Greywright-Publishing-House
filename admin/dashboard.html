@@ -1594,6 +1594,80 @@ let projectsCache = [];
 
 
 /* ============================================================
+   ADMIN PORTAL PRESENCE
+   Keeps the admin's online status current for chat notifications.
+   A hidden tab is treated as inactive. The database policy allows
+   each signed-in user to update only their own presence row.
+============================================================ */
+
+let adminPresenceHeartbeat = null;
+let adminPresenceWrite = Promise.resolve();
+
+function setAdminPortalPresence(isActive) {
+  if (!currentUser?.id) return Promise.resolve();
+
+  // Serialize writes so a delayed heartbeat cannot overwrite a newer
+  // visibility-change update.
+  adminPresenceWrite = adminPresenceWrite
+    .catch(() => {})
+    .then(async () => {
+      const { error } = await supabaseClient
+        .from('client_portal_presence')
+        .upsert({
+          user_id: currentUser.id,
+          is_active: Boolean(isActive),
+          last_seen_at: new Date().toISOString()
+        }, {
+          onConflict: 'user_id'
+        });
+
+      if (error) {
+        console.warn('[admin-presence] Could not update presence:', error.message);
+      }
+    });
+
+  return adminPresenceWrite;
+}
+
+async function startAdminPortalPresence() {
+  if (!currentUser?.id) return;
+
+  if (adminPresenceHeartbeat) {
+    clearInterval(adminPresenceHeartbeat);
+    adminPresenceHeartbeat = null;
+  }
+
+  await setAdminPortalPresence(document.visibilityState === 'visible');
+
+  adminPresenceHeartbeat = setInterval(() => {
+    setAdminPortalPresence(document.visibilityState === 'visible');
+  }, 60 * 1000);
+}
+
+async function stopAdminPortalPresence() {
+  if (adminPresenceHeartbeat) {
+    clearInterval(adminPresenceHeartbeat);
+    adminPresenceHeartbeat = null;
+  }
+
+  await setAdminPortalPresence(false);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!currentUser?.id) return;
+  setAdminPortalPresence(document.visibilityState === 'visible');
+});
+
+window.addEventListener('pagehide', () => {
+  if (currentUser?.id) setAdminPortalPresence(false);
+});
+
+window.addEventListener('beforeunload', () => {
+  if (currentUser?.id) setAdminPortalPresence(false);
+});
+
+
+/* ============================================================
    AUTH GUARD
 ============================================================ */
 
@@ -1647,6 +1721,10 @@ return redirectToLogin();
 
 currentUser = session.user;
 
+// Start presence tracking only after the authenticated admin role
+// has been verified. Presence failures must not prevent dashboard use.
+await startAdminPortalPresence();
+
 document.getElementById(
 'screen-loading'
 ).style.display = 'none';
@@ -1695,6 +1773,8 @@ document
 async () => {
 
 unsubscribeAdminChat();
+
+await stopAdminPortalPresence();
 
 await supabaseClient.auth.signOut();
 
@@ -4303,16 +4383,30 @@ async function sendAdminMessage() {
       return;
     }
 
-    const { error } = await supabaseClient.from('messages').insert({
-      project_id: projectId,
-      sender_id: session.user.id,
-      message: message
-    });
+    const { data: insertedMessage, error } = await supabaseClient
+      .from('messages')
+      .insert({
+        project_id: projectId,
+        sender_id: session.user.id,
+        message: message
+      })
+      .select('id')
+      .single();
 
     if (error) {
       console.error('[admin-chat] Send error:', error);
       showStatus('messages-status', 'error', 'Could not send message: ' + error.message);
       return;
+    }
+
+    /* Email is a notification only; a notification failure must not undo chat delivery. */
+    const { error: notificationError } = await supabaseClient.functions.invoke(
+      'notify-client-message',
+      { body: { message_id: insertedMessage.id } }
+    );
+
+    if (notificationError) {
+      console.warn('[admin-chat] Message sent, but email notification could not be triggered:', notificationError);
     }
 
     input.value = '';

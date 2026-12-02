@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7XX7RLW664"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7XX7RLW664');
+</script>
 <title>Submit Your Manuscript | Greywright Publishing House</title>
 <meta name="description" content="Submit your manuscript to Greywright Publishing House for a confidential editorial review. We accept fiction, nonfiction, academic, and faith-based manuscripts." />
 <meta property="og:type" content="website" />
@@ -634,8 +642,7 @@ const form = document.getElementById('submitForm');
       body:   data
     })
     .then(function(){
-      formArea.style.display = 'none';
-      confirmArea.style.display = 'block';
+      window.location.href = 'request-received.html';
     })
     .catch(function(){
       // no-cors fetch resolves even on network errors in some browsers;

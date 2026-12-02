@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7XX7RLW664"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7XX7RLW664', { page_location: location.origin + location.pathname });
+</script>
 <title>Payment Confirmed | Greywright Publishing House</title>
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" type="image/png" sizes="32x32" href="images/img-01.png" />
@@ -492,6 +500,18 @@ function showSuccess(customer, service, reference) {
 
   if (reference) {
     document.getElementById('confirm-ref').textContent = `Reference: ${reference}`;
+  }
+
+  // Analytics: fires only here, after /api/verify-payment has confirmed the payment.
+  if (typeof gtag === 'function' && reference) {
+    const NGN = { 'Quick Review': 15000, 'Standard Consultation': 30000, 'Full Strategy Session': 55000 };
+    const value = NGN[service] || 0;
+    gtag('event', 'purchase', {
+      transaction_id: reference,
+      currency: 'NGN',
+      value: value,
+      items: [{ item_name: service, quantity: 1, price: value }]
+    });
   }
 
   // Load the correct Calendly URL for the purchased service

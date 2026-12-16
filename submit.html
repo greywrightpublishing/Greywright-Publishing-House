@@ -167,6 +167,7 @@
   .form-wrap input:focus, .form-wrap select:focus, .form-wrap textarea:focus{ border-bottom-color: var(--oxblood); }
   .form-wrap input::placeholder, .form-wrap textarea::placeholder{ color: var(--ink-faint); font-style: italic; }
   .optional{ color: var(--ink-faint); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+  .req{ color: var(--oxblood); }
   .prefill-note{ color: var(--oxblood); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 12px; }
   .field.is-prefilled select{
     background-color: rgba(110,27,38,0.06);
@@ -384,41 +385,41 @@
               <form id="submitForm">
                 <div class="field-row">
                   <div class="field">
-                    <label for="fullName">Full Name</label>
+                    <label for="fullName">Full Name <span class="req">*</span></label>
                     <input type="text" id="fullName" required />
                   </div>
                   <div class="field">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" required />
+                    <input type="email" id="email" />
                   </div>
                 </div>
                 <div class="field">
-                  <label for="bookTitle">Manuscript Title <span class="optional">(optional)</span></label>
-                  <input type="text" id="bookTitle" placeholder="e.g. The Quiet Season" />
+                  <label for="bookTitle">Book Title <span class="req">*</span></label>
+                  <input type="text" id="bookTitle" placeholder="e.g. The Quiet Season" required />
                 </div>
                 <div class="field-row">
                   <div class="field">
-                    <label for="genre">Genre</label>
-                    <select id="genre" name="genre" required>
- <option value="" disabled selected>Select your manuscript genre</option>
-  <option value="Fiction">Fiction</option>
-  <option value="Nonfiction">Nonfiction</option>
-  <option value="Devotional">Devotional</option>
-  <option value="Academic / Research">Academic / Research</option>
-  <option value="Business">Business</option>
-  <option value="Memoir">Memoir</option>
-  <option value="Science Fiction">Science Fiction</option>
-  <option value="Literary Fiction">Literary Fiction</option>
-  <option value="Thriller / Mystery">Thriller / Mystery</option>
-  <option value="Fantasy">Fantasy</option>
-  <option value="Children's / YA">Children's / YA</option>
-  <option value="Romance">Romance</option>
-  <option value="Other">Other</option>
+                    <label for="genre">Genre <span class="req">*</span></label>
+                    <select id="genre" required>  
+                      <option value="" disabled selected>Select your manuscript genre</option>
+                      <option value="Fiction">Fiction</option> 
+                      <option value="Nonfiction">Nonfiction</option>
+                      <option value="Devotional">Devotional</option>
+                      <option value="Academic / Research">Academic / Research</option>
+                      <option value="Business">Business</option>
+                      <option value="Memoir">Memoir</option>
+                      <option value="Science Fiction">Science Fiction</option>
+                      <option value="Literary Fiction">Literary Fiction</option>
+                      <option value="Thriller / Mystery">Thriller / Mystery</option>
+                      <option value="Fantasy">Fantasy</option>
+                      <option value="Children's / YA">Children's / YA</option>
+                      <option value="Romance">Romance</option>
+                      <option value="Other">Other</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="wordCount">Approx. Word Count <span class="optional">(optional)</span></label>
-                    <input type="text" id="wordCount" placeholder="e.g. 80,000" />
+                    <label for="wordCount">Approx. Word Count <span class="req">*</span></label>
+                    <input type="text" id="wordCount" placeholder="e.g. 80,000" required />
                   </div>
                 </div>
                 <div class="field">
@@ -437,13 +438,17 @@
                 </div>
                 <div class="field-row">
                   <div class="field">
-                    <label for="deadline">Ideal Deadline <span class="optional">(optional)</span></label>
-                    <input type="date" id="deadline" />
+                    <label for="deadline">Ideal Deadline <span class="req">*</span></label>
+                    <input type="date" id="deadline" required />
                   </div>
                   <div class="field">
-                    <label for="manuscriptLink">Manuscript Link <span class="optional">(optional)</span></label>
-                    <input type="text" id="manuscriptLink" placeholder="Google Doc or Drive link" />
+                    <label for="manuscriptLink">Manuscript Link <span class="req">*</span></label>
+                    <input type="text" id="manuscriptLink" placeholder="Google Drive, Dropbox, OneDrive, or WeTransfer link" required />
                   </div>
+                </div>
+                <div class="field">
+                  <label for="additionalNotes">Additional Notes <span class="optional">(optional)</span></label>
+                  <textarea id="additionalNotes" placeholder="Anything else we should know about your manuscript or project"></textarea>
                 </div>
                 <button type="submit" class="submit-btn" id="submitBtn">Send Submission</button>
               </form>
@@ -480,7 +485,7 @@
             </div>
             <div class="aside-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/></svg>
-              <span>Your manuscript link (Google Doc or Drive)</span>
+              <span>Your manuscript link (Google Drive, Dropbox, OneDrive, or WeTransfer)</span>
             </div>
           </div>
           <div class="aside-card">
@@ -499,7 +504,7 @@
             </div>
             <div class="aside-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2"/></svg>
-              <span>Share via Google Drive link for larger files</span>
+              <span>Share via a cloud link for larger files</span>
             </div>
           </div>
           <div class="aside-card">
@@ -610,6 +615,10 @@ const form = document.getElementById('submitForm');
 
   const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSe_wUSX4uof9hx68jnrCrcwS-_f5k46XdDo3T3Xyi5JLs1vEw/formResponse';
 
+  // Paste the entry ID of the "Additional Notes" question here (looks like 'entry.1234567890').
+  // Until you do, the notes are not sent to Google.
+  const NOTES_ENTRY = 'entry.PASTE_NOTES_ID_HERE';
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
 
@@ -621,6 +630,7 @@ const form = document.getElementById('submitForm');
     const service  = document.getElementById('serviceNeeded').value;
     const deadline = document.getElementById('deadline').value.trim();
     const msLink   = document.getElementById('manuscriptLink').value.trim();
+    const notes    = document.getElementById('additionalNotes').value.trim();
 
     // Build form data matching the Google Form field IDs
     const data = new FormData();
@@ -630,8 +640,21 @@ const form = document.getElementById('submitForm');
     data.append('entry.432613579',  genre);
     data.append('entry.1299174184', wordCount);
     data.append('entry.964463157',  service);
-    data.append('entry.1596401967', deadline);
     data.append('entry.1425417277', msLink);
+
+    // Deadline: sent both ways so it works whether the Google Form question
+    // is a Date question (needs year/month/day) or Short answer (plain text).
+    data.append('entry.1596401967', deadline);
+    if (deadline){
+      const parts = deadline.split('-');
+      data.append('entry.1596401967_year',  parts[0]);
+      data.append('entry.1596401967_month', parts[1]);
+      data.append('entry.1596401967_day',   parts[2]);
+    }
+
+    if (notes && NOTES_ENTRY.indexOf('PASTE_NOTES_ID_HERE') === -1){
+      data.append(NOTES_ENTRY, notes);
+    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending\u2026';
@@ -644,12 +667,11 @@ const form = document.getElementById('submitForm');
       body:   data
     })
     .then(function(){
-      window.location.href = 'request-received.html';
+      formArea.style.display = 'none';
+      confirmArea.style.display = 'block';
+      confirmArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
     })
     .catch(function(){
-      // no-cors fetch resolves even on network errors in some browsers;
-      // treat any failure the same way — show confirmation since the
-      // submission almost certainly went through.
       formArea.style.display = 'none';
       confirmArea.style.display = 'block';
     });
